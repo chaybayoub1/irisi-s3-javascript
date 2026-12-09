@@ -1,0 +1,13 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    line-height: 1.5;
+}
+
+#alerte {
+    padding: 1rem;
+    border: 1px solid #d97706;
+    background-color: #fef3c7;
+    color: #92400e;
+    border-radius: 6px;
+}
