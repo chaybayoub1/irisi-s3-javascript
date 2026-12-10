@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mention de l'étudiant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Mention de l'étudiant</h1>
+
+        <div class="input-group">
+            <label for="note">Note</label>
+            <input type="number" id="note" step="any" placeholder="Entrez la note">
+        </div>
+
+        <button type="button" onclick="evaluer()">Évaluer</button>
+
+        <div class="results">
+            <p id="mention"></p>
+            <p id="decision"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

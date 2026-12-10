@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horaires de la bibliothèque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Horaires de la bibliothèque</h1>
+
+        <div class="input-group">
+            <label for="jour">Jour</label>
+            <select id="jour">
+                <option value="1">Lundi</option>
+                <option value="2">Mardi</option>
+                <option value="3">Mercredi</option>
+                <option value="4">Jeudi</option>
+                <option value="5">Vendredi</option>
+                <option value="6">Samedi</option>
+                <option value="0">Dimanche</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="heure">Heure</label>
+            <input type="number" id="heure" min="0" max="23" placeholder="Entrez l'heure (0 - 23)">
+        </div>
+
+        <button type="button" onclick="verifier()">Vérifier</button>
+
+        <div class="results">
+            <p id="type-jour"></p>
+            <p id="statut"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -16,13 +16,13 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 
 ## Exercices
 
-| Exercice | Sujet | Notions |
-|---|---|---|
-| Ex1 | Modifier une page | `getElementById`, `innerHTML`, `style`, `display` |
-| Ex2 | Test JS Output | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write` |
-| Ex3 | Carte produit | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation |
-| Ex4 | Comparateur de notes | opérateurs arithmétiques et de comparaison, ternaire |
-| Ex5 | Fiche étudiant | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse) |
+| Exercice | Sujet                | Notions                                                                        |
+| -------- | -------------------- | ------------------------------------------------------------------------------ |
+| Ex1      | Modifier une page    | `getElementById`, `innerHTML`, `style`, `display`                      |
+| Ex2      | Test JS Output       | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write` |
+| Ex3      | Carte produit        | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation      |
+| Ex4      | Comparateur de notes | opérateurs arithmétiques et de comparaison, ternaire                         |
+| Ex5      | Fiche étudiant      | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)               |
 
 ## Lancer un exercice
 
