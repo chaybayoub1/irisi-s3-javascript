@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doubler un capital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Doubler un capital</h1>
+
+        <div class="input-group">
+            <label for="capital">Capital</label>
+            <input type="number" id="capital" step="any" placeholder="Entrez le capital initial">
+        </div>
+
+        <div class="input-group">
+            <label for="taux">Taux (%)</label>
+            <input type="number" id="taux" step="any" placeholder="Entrez le taux d'intérêt">
+        </div>
+
+        <button type="button" onclick="calculer()">Calculer</button>
+
+        <div class="results">
+            <p id="resultat"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
