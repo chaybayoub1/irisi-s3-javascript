@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur de bases</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Convertisseur de bases</h1>
+
+        <div class="input-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Entier positif">
+        </div>
+
+        <button type="button" onclick="convertir()">Convertir</button>
+
+        <div class="results">
+            <p id="message"></p>
+            <p id="parite"></p>
+            <p id="binaire"></p>
+            <p id="octal"></p>
+            <p id="hexa"></p>
+            <p id="bits"></p>
+            <p id="retour"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

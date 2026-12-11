@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture avec TVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Facture avec TVA</h1>
+
+        <div class="input-group">
+            <label for="prix">Prix unitaire HT</label>
+            <input type="text" id="prix" placeholder="Prix unitaire HT (DH)">
+        </div>
+
+        <div class="input-group">
+            <label for="quantite">Quantité</label>
+            <input type="text" id="quantite" placeholder="Quantité">
+        </div>
+
+        <div class="input-group">
+            <label for="tva">TVA</label>
+            <input type="text" id="tva" placeholder="TVA (%)">
+        </div>
+
+        <button type="button" onclick="calculer()">Calculer</button>
+
+        <div class="results">
+            <p id="message"></p>
+            <p id="ht"></p>
+            <p id="tva-montant"></p>
+            <p id="ttc"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
