@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatage de nom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Formatage de nom</h1>
+
+        <div class="input-group">
+            <label for="saisie">Nom complet</label>
+            <input type="text" id="saisie" placeholder="Prénom Nom">
+        </div>
+
+        <button type="button" onclick="formater()">Formater</button>
+
+        <div class="results">
+            <p id="message"></p>
+            <p id="propre"></p>
+            <p id="initiales"></p>
+            <p id="email"></p>
+            <p id="longueur"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

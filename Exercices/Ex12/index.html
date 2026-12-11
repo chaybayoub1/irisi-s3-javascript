@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Force du mot de passe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Force du mot de passe</h1>
+
+        <div class="input-group">
+            <label for="mdp">Mot de passe</label>
+            <input type="text" id="mdp" placeholder="Entrez un mot de passe">
+        </div>
+
+        <button type="button" onclick="verifier()">Vérifier</button>
+
+        <div class="results">
+            <ul id="criteres"></ul>
+            <p id="force"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

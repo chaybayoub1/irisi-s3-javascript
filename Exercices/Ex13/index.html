@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse de texte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Analyse de texte</h1>
+
+        <div class="input-group">
+            <label for="texte">Texte</label>
+            <textarea id="texte" rows="4" placeholder="Entrez votre texte"></textarea>
+        </div>
+
+        <div class="input-group">
+            <label for="mot">Mot à chercher</label>
+            <input type="text" id="mot" placeholder="Mot à chercher">
+        </div>
+
+        <button type="button" onclick="analyser()">Analyser</button>
+
+        <div class="results">
+            <p id="message"></p>
+            <p id="nb-car"></p>
+            <p id="nb-mots"></p>
+            <p id="plus-long"></p>
+            <p id="occurrences"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

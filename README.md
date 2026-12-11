@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex10/    index.html + style.css + script.js
+    └── Ex1/ ... Ex13/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -25,6 +25,9 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur               |
 | Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                       |
 | Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire            |
+| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                |
+| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)    |
+| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse        |
 
 ## Points clés retenus
 
@@ -34,6 +37,9 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Valider la saisie **avant** de calculer, et sortir tôt avec `return`.
 - Attention aux limites : `<` ou `<=`, et le cas de l'égalité.
 - Dans un `while`, la variable de la condition doit évoluer, sinon la boucle est infinie.
+- Une chaîne est **immuable** : `trim`, `toUpperCase`, `replace`… renvoient une nouvelle chaîne, il faut la réaffecter (`s = s.trim()`).
+- `indexOf` renvoie `-1` si rien n'est trouvé : comparer avec `!== -1` (ou utiliser `includes`), car `0` est falsy.
+- Mettre les deux textes en minuscules avant de comparer pour ignorer la casse.
 
 ## Lancer un exercice
 
