@@ -7,39 +7,117 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 
 ```
 .
-└── Exercices/
-    └── Ex1/ ... Ex13/    index.html + style.css + script.js
+├── Exercices/
+│   └── Ex1/ ... Ex19/    index.html + style.css + script.js
+└── Quiz/                 QCM interactifs (pages HTML autonomes)
 ```
 
 ## Exercices
 
-| Exercice | Sujet                       | Notions                                                                                  |
-| -------- | --------------------------- | ---------------------------------------------------------------------------------------- |
-| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                        |
-| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                     |
-| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                     |
-| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                     |
-| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                              |
-| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites) |
-| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                           |
-| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur               |
-| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                       |
-| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire            |
-| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                |
-| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)    |
-| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse        |
+| Exercice | Sujet                       | Notions                                                                                                                 |
+| -------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                                                       |
+| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                                                    |
+| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                                                    |
+| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                                                    |
+| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                                                             |
+| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites)                                |
+| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                                                          |
+| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur                                              |
+| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                                                      |
+| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire                                           |
+| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                                               |
+| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)                                   |
+| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse                                       |
+| Ex14     | Facture avec TVA            | `Number()`, `Number.isNaN`, `Number.isInteger`, `toFixed(2)`, validation en cascade (vide, non numérique, hors limites) |
+| Ex15     | Convertisseur de bases      | `toString(2 / 8 / 16)`, `parseInt(texte, 2)`, opérateurs bit à bit `&` et `>>` (parité, bits à 1)                       |
+| Ex16     | Factorielle                 | `Number` vs `BigInt` (`1n`, `BigInt(i)`), `Number.isSafeInteger`, limites de précision                                  |
+| Ex17     | Calcul de la moyenne        | fonctions : paramètre rest `...notes`, `return` anticipés (mention), fonctions sans accès au DOM                        |
+| Ex18     | Opérations sur un nombre    | déclaration / expression / fléchée, callbacks, wrapper `() => traiter(...)`, nom de fonction (`name`)                   |
+| Ex19     | Calcul du total             | paramètres par défaut, `undefined` pour les déclencher, `return` d'un objet, destructuration                            |
 
 ## Points clés retenus
 
-- Toujours comparer avec `===` et `!==`.
+### Général (valable pour tous les exercices)
+
 - Une valeur lue dans un formulaire est une **chaîne** : la convertir avec `Number()` avant de calculer.
-- `0` est une valeur valide : utiliser `??` plutôt que `||` pour une valeur par défaut.
 - Valider la saisie **avant** de calculer, et sortir tôt avec `return`.
+- Un champ vide donne `Number("")` = `0` : tester `=== ""` **avant** de convertir.
+- `0` est une valeur valide : utiliser `??` plutôt que `||` pour une valeur par défaut.
 - Attention aux limites : `<` ou `<=`, et le cas de l'égalité.
+- Effacer les anciens résultats et messages d'erreur au début de chaque clic.
+- Toujours comparer avec `===` et `!==`.
+
+### Parties 1 à 3 : DOM et affichage
+
+- `textContent` et `innerText` affichent du **texte brut** ; `innerHTML` et `document.write()` **interprètent le HTML**.
+- Pour afficher un texte saisi par l'utilisateur, utiliser `textContent` (jamais `innerHTML`) : sinon risque d'injection de code (XSS).
+- Un script externe se charge avec `<script src="script.js" defer></script>`.
+
+### Partie 4 : syntaxe, variables et types
+
+- `let` peut être réaffectée ; `const` non, et elle exige une valeur dès la déclaration. Le **contenu** d'un tableau ou d'un objet `const` reste modifiable (`push`).
+- Un nom de variable ne commence pas par un chiffre, ne contient pas de tiret, n'est pas un mot réservé (`class`) et respecte la casse (`_` et `$` sont autorisés).
+- Hoisting : `var` existe avant sa ligne avec la valeur `undefined` ; `let` et `const` sont en **zone morte** : `ReferenceError`.
+- Une variable jamais déclarée donne `ReferenceError`.
+- `typeof null` vaut `"object"` (erreur historique) ; les tableaux et objets aussi ; `typeof NaN` vaut `"number"`.
+
+### Partie 5 : opérateurs
+
+- `+` concatène dès qu'un opérande est une chaîne (`"5" + 3` donne `"53"`, mais `"5" - 3` donne `2`). L'évaluation va de gauche à droite : `1 + 2 + "3"` donne `"33"`.
+- `==` convertit les types, `===` compare type **et** valeur. `null == undefined` est vrai, et `NaN` n'est égal à rien, pas même à lui-même.
+- Priorité : `**` avant `*` `/` `%`, avant `+` `-`. `a++` renvoie l'ancienne valeur, `++a` la nouvelle.
+- `??` ne remplace que `null` et `undefined` ; `||` remplace toute valeur falsy (`0 || 10` donne `10`).
+- `?.` évite l'erreur sur un objet `null` ou `undefined` (le résultat est `undefined`).
+- Affectations combinées : `||=`, `&&=`, `??=`.
+
+### Partie 6 : conditions
+
+- Valeurs **falsy** : `0`, `""`, `NaN`, `null`, `undefined`, `false`. Sont **truthy** : `"0"`, `"false"`, `[]`, `{}`.
+- `if (x = 5)` est une affectation (toujours truthy), pas une comparaison.
+- `switch` compare en **strict** (`===`) et, sans `break`, enchaîne les cases suivants (fallthrough). On peut grouper des cases.
+- `&&` passe avant `||`. Loi de De Morgan : `!(A && B)` équivaut à `!A || !B`.
+- Ternaire : pratique, mais lisible seulement s'il n'est pas trop imbriqué.
+
+### Partie 7 : boucles
+
+- Avec `let`, la variable d'un `for` n'existe que dans la boucle.
+- `for...of` parcourt les **valeurs** (tableaux, chaînes ; un objet simple donne `TypeError`), `for...in` parcourt les **clés** (des chaînes : `"0"`, `"1"`...).
+- `break` sort de la boucle la plus interne, `continue` passe au tour suivant. `do...while` s'exécute au moins une fois.
 - Dans un `while`, la variable de la condition doit évoluer, sinon la boucle est infinie.
-- Une chaîne est **immuable** : `trim`, `toUpperCase`, `replace`… renvoient une nouvelle chaîne, il faut la réaffecter (`s = s.trim()`).
+- `finally` s'exécute toujours, même après un `return` dans le `try`.
+
+### Partie 8 : chaînes de caractères
+
+- Une chaîne est **immuable** : `trim`, `toUpperCase`, `replace`... renvoient une nouvelle chaîne, il faut la réaffecter (`s = s.trim()`).
+- `slice` accepte des indices négatifs (`"Marrakech".slice(-4, -1)` donne `"kec"`).
+- `replace` ne change que la 1re occurrence, `replaceAll` les change toutes.
+- `split` et `join` : `"".split(" ")` donne `[""]` (longueur 1, pas 0).
 - `indexOf` renvoie `-1` si rien n'est trouvé : comparer avec `!== -1` (ou utiliser `includes`), car `0` est falsy.
 - Mettre les deux textes en minuscules avant de comparer pour ignorer la casse.
+- Template strings : `${expression}`. Attention à l'ordre : `"3" + 4 + 5` donne `"345"`, mais `3 + 4 + "5"` donne `"75"`.
+
+### Partie 9 : nombres, bits et BigInt
+
+- `0.1 + 0.2 !== 0.3` (IEEE-754) : comparer avec une tolérance (`Number.EPSILON`) ou arrondir. `toFixed` renvoie une **chaîne**.
+- `Number("")`, `Number(" ")` et `Number(null)` valent `0` ; `Number(undefined)` vaut `NaN`.
+- `parseInt("08 jours")` lit le début et donne `8`, `parseFloat("1.5.3")` donne `1.5` ; `Number("8 jours")` donne `NaN`.
+- `isNaN("abc")` convertit d'abord (vrai), `Number.isNaN("abc")` est faux. `Number.isInteger("5")` est faux.
+- Au-delà de `Number.MAX_SAFE_INTEGER` (2^53 - 1), les entiers ne sont plus exacts.
+- Conversion de base : `n.toString(2)`, `parseInt(texte, 2)`.
+- Opérateurs bit à bit (sur 32 bits) : `&`, `|`, `^`, `~`, `<<`, `>>`. `~x` vaut `-(x + 1)`. Parité : `(n & 1) === 0`, avec les parenthèses (`n & 1 === 0` se lit `n & (1 === 0)`).
+- **BigInt** : suffixe `n`, calcul exact, mais pas de mélange avec `Number` (`5n + 1` donne `TypeError`). `BigInt(1.5)` donne `RangeError`, `5n / 2n` donne `2n`, et `BigInt(9007199254740993)` est déjà imprécis (passer par une chaîne).
+
+### Résumé partie 2, chapitre 1 : les fonctions
+
+- Les parenthèses **exécutent** la fonction. Pour un événement ou un timer, passer le **nom sans `()`** (ou un wrapper `() => f("x")`). Une IIFE s'exécute tout de suite.
+- Valeur par défaut d'un paramètre : appliquée **seulement si** l'argument vaut `undefined` (pas pour `null` ni `""`). Argument manquant = `undefined`, argument en trop = ignoré.
+- Paramètre rest `...nom` : dernier paramètre, c'est un vrai tableau. `arguments` (fonctions classiques seulement) ressemble à un tableau mais n'en est pas un.
+- Les primitives sont passées **par valeur**, les objets et tableaux **par référence** : modifier leur contenu agit sur l'original, mais réaffecter le paramètre ne change rien à l'extérieur.
+- `return` renvoie la valeur et arrête la fonction. Sans `return`, le résultat est `undefined`. Ne jamais passer à la ligne juste après `return`. Pour renvoyer plusieurs valeurs : un objet, récupéré par destructuration.
+- Une **déclaration** (`function f() {}`) est remontée entièrement ; une **expression** (`const f = function () {}`) ne l'est pas : `ReferenceError` avec `const`, `TypeError: f is not a function` avec `var`.
+- Fonction fléchée : `return` implicite sans accolades ; avec `{ }` il faut écrire `return` ; pour renvoyer un objet, `() => ({ a: 1 })`. Parenthèses obligatoires pour 0 ou 2+ paramètres.
+- Une fléchée n'a ni `arguments` ni `new` ni hoisting : idéale pour les callbacks courts.
 
 ## Lancer un exercice
 

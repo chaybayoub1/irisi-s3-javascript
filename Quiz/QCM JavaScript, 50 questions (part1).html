@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM JavaScript</title>
+<meta name="claude:search" content="Quiz interactif de 50 questions sur les bases de JavaScript : syntaxe, opérateurs, conditions, boucles, chaînes, nombres et BigInt. On répond à des choix uniques ou multiples, en mode examen ou entraînement, puis on voit son score par partie avec une explication pour chaque question. Aussi appelé QCM de révision ou test de connaissances JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : une colonne de fiche d'examen, en-tête collant avec une bande de 50 cases, code dans un panneau d'éditeur sombre, le surligneur jaune est le seul accent fort. */
+:root{--bg:#F2F4F8;--surface:#FFFFFF;--ink:#0F1629;--muted:#566077;--line:#DAE0EA;--accent:#3346E8;--on-accent:#FFFFFF;--marker:#FFD93B;--on-marker:#1B1600;--good:#0B8F60;--good-bg:#E3F5EC;--warn:#9A6200;--warn-bg:#FFF1D0;--bad:#CC3340;--bad-bg:#FCE7E9;--code-bg:#0C1222;--p1:#66738F;--p2:#2A78F0;--p3:#E2552B;--p4:#0E9F8E;--p5:#7C52F0;--p6:#D23C86;--p7:#C98400;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1E;--surface:#121A2E;--ink:#E7ECF8;--muted:#98A2BA;--line:#242E49;--accent:#8C99FF;--on-accent:#0A0F1E;--good:#3DD6A0;--good-bg:#0F2B24;--warn:#F2B93B;--warn-bg:#33270B;--bad:#FF7A84;--bad-bg:#37161B;--p1:#9AA6C2;--p2:#6AA6FF;--p3:#FF8A63;--p4:#35D1BE;--p5:#A58BFF;--p6:#FF7AB6;--p7:#F0B63A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0F1E;--surface:#121A2E;--ink:#E7ECF8;--muted:#98A2BA;--line:#242E49;--accent:#8C99FF;--on-accent:#0A0F1E;--good:#3DD6A0;--good-bg:#0F2B24;--warn:#F2B93B;--warn-bg:#33270B;--bad:#FF7A84;--bad-bg:#37161B;--p1:#9AA6C2;--p2:#6AA6FF;--p3:#FF8A63;--p4:#35D1BE;--p5:#A58BFF;--p6:#FF7AB6;--p7:#F0B63A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+code{font:500 .88em var(--mono);background:rgba(120,130,160,.16);padding:.08em .36em;border-radius:6px;overflow-wrap:anywhere}
+.primary{background:var(--marker);color:var(--on-marker);border:0;border-radius:12px;padding:13px 24px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .12s,box-shadow .12s}
+.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ghost{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:500}
+.ghost:hover:not(:disabled){border-color:var(--accent)}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ÉCRAN D'ACCUEIL ============ -->
+<section id="s-start" class="screen">
+<style>
+.st{padding:44px 0 80px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.title{font:700 clamp(2.1rem,6.4vw,3.7rem)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.title mark{background:linear-gradient(transparent 74%,var(--marker) 74% 94%,transparent 94%);color:inherit;padding:0 .06em}
+.lead{max-width:58ch;color:var(--muted);font-size:1.06rem;margin:0 0 34px}
+.h2{font:700 1.08rem var(--display);margin:0 0 12px}
+.h2 small{font:400 .86rem var(--body);color:var(--muted);margin-left:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:30px}
+.chip{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);transition:opacity .15s,border-color .15s}
+.chip .dot{width:12px;height:12px;border-radius:4px;background:var(--pc);flex:none}
+.chip b{display:block;font-weight:600;line-height:1.25}
+.chip small{color:var(--muted);font-size:.86rem}
+.chip .n{margin-left:auto;font:500 13px var(--mono);color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--pc);box-shadow:inset 0 0 0 1px var(--pc)}
+.chip[aria-pressed="false"]{opacity:.5}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:22px}
+.mode{position:relative;display:block}
+.mode input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.mode .body{display:block;height:100%;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .15s}
+.mode .body b{display:block;font:700 1.05rem var(--display);margin-bottom:4px}
+.mode .body span{color:var(--muted);font-size:.93rem}
+.mode input:checked+.body{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.mode input:focus-visible+.body{outline:3px solid var(--accent);outline-offset:2px}
+.sws{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:28px}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.97rem}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:34px}
+.rule{padding:12px 14px;border-left:4px solid var(--marker);background:var(--surface);border-radius:0 12px 12px 0;font-size:.92rem;color:var(--muted)}
+.rule b{display:block;color:var(--ink);font-weight:600}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.go .primary{font-size:1.08rem;padding:15px 30px}
+.go p{margin:0;color:var(--bad);font-size:.92rem}
+</style>
+<div class="wrap st">
+  <p class="eyebrow">JavaScript · révision, parties 1 à 9</p>
+  <h1 class="title"><mark>50</mark> questions de JavaScript, sans indice</h1>
+  <p class="lead">Choix uniques, choix multiples et questions pièges, tirés de ton résumé : syntaxe, opérateurs, conditions, boucles, chaînes, nombres et BigInt.</p>
+
+  <h2 class="h2">Parties à inclure <small>touche une partie pour la retirer</small></h2>
+  <div id="chips" class="chips"></div>
+
+  <h2 class="h2">Mode</h2>
+  <div class="modes">
+    <label class="mode"><input type="radio" name="mode" value="exam" checked><span class="body"><b>Examen</b><span>Tu réponds à tout, la correction et les explications arrivent à la fin.</span></span></label>
+    <label class="mode"><input type="radio" name="mode" value="train"><span class="body"><b>Entraînement</b><span>Tu valides chaque question et tu vois tout de suite la bonne réponse et pourquoi.</span></span></label>
+  </div>
+  <div class="sws">
+    <label class="sw"><input type="checkbox" id="o-shuf-q"> Mélanger l’ordre des questions</label>
+    <label class="sw"><input type="checkbox" id="o-shuf-o"> Mélanger l’ordre des choix</label>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><b>Un seul choix</b>1 point si c’est la bonne réponse.</div>
+    <div class="rule"><b>Plusieurs choix</b>1 point si ta sélection est exacte.</div>
+    <div class="rule"><b>Presque</b>0,5 point si rien n’est faux mais qu’il en manque.</div>
+  </div>
+
+  <div class="go">
+    <button id="btn-start" class="primary" type="button">Commencer · <span id="start-n">50</span> questions</button>
+    <p id="st-note" hidden>Choisis au moins une partie.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ ÉCRAN DE QUESTIONS ============ -->
+<section id="s-quiz" class="screen" hidden>
+<style>
+.qhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 12px}
+.qrow{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{font:700 1.5rem/1 var(--display)}
+.qnum small{font:500 .95rem var(--mono);color:var(--muted);margin-left:4px}
+.ptag{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--mono);padding:5px 10px;border-radius:999px;border:1.5px solid var(--pc);color:var(--pc);background:var(--surface)}
+.grow{flex:1}
+.timer{font:500 14px var(--mono);color:var(--muted)}
+.strip{display:flex;align-items:center;gap:2px;height:12px}
+.cell{flex:1;height:6px;border-radius:2px;background:var(--line);transition:height .15s}
+.cell.on{background:var(--pc)}
+.cell.good{background:var(--good)}.cell.warn{background:var(--warn)}.cell.bad{background:var(--bad)}
+.cell.flag{box-shadow:0 -3px 0 var(--marker)}
+.cell.cur{height:12px;background:var(--ink)}
+.qmain{padding-top:20px;padding-bottom:110px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:18px;padding:22px 22px 24px}
+.kindrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.kind{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line)}
+.kind.multi{background:var(--marker);color:var(--on-marker);border-color:transparent}
+.hintk{color:var(--muted);font-size:.9rem}
+.qtext{font:600 1.16rem/1.45 var(--body);margin:0 0 6px;text-wrap:pretty}
+.code{margin:14px 0 6px;border-radius:14px;background:var(--code-bg);border:1px solid #1D2742;overflow:hidden}
+.code .bar{padding:8px 16px;font:500 12px var(--mono);color:#7F8BAA;border-bottom:1px solid #1D2742}
+.code pre code{display:block;background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+.code pre{margin:0;padding:12px 0;overflow-x:auto;font:400 14px/1.75 var(--mono);color:#DCE3F5}
+.code .ln{display:block;padding-right:18px;white-space:pre;min-width:max-content}
+.code .ln i{display:inline-block;width:2.5em;text-align:right;margin-right:1.2em;color:#4E5A7A;font-style:normal;user-select:none}
+.t-c{color:#6E7B9C;font-style:italic}.t-s{color:#A6E07A}.t-n{color:#FFA96B}.t-k{color:#C6A0FF}.t-v{color:#FFD479}.t-o{color:#8CCBFF}.t-f{color:#7FD8FF}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;min-height:54px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);transition:border-color .12s,background .12s}
+button.opt:hover{border-color:var(--accent)}
+.ob{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 14px var(--mono);text-transform:uppercase}
+.ob.sq{border-radius:9px}
+.ot{overflow-wrap:anywhere}
+.oi{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.opt.sel{border-color:var(--accent);background:rgba(90,110,255,.09)}
+.opt.sel .ob{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.ok .ob{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.ok .oi{color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .ob{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt.bad .oi{color:var(--bad)}
+.opt.miss{border:1.5px dashed var(--good);background:transparent}
+.opt.miss .oi{color:var(--good)}
+.why{margin-top:18px;padding:14px 16px;border-left:5px solid var(--marker);background:var(--bg);border-radius:0 12px 12px 0}
+.why b{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.why p{margin:6px 0 0}
+.keys{margin:14px 2px 0;color:var(--muted);font-size:.85rem}
+.qfoot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.qfoot .wrap{display:flex;gap:10px;align-items:center}
+.qfoot .primary{margin-left:auto;min-width:150px}
+#btn-flag[aria-pressed="true"]{background:var(--marker);color:var(--on-marker);border-color:transparent;font-weight:600}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(6,10,22,.6);padding:16px}
+.sheet{width:100%;max-width:640px;max-height:88%;overflow:auto;background:var(--surface);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.sheet h2{font:700 1.2rem var(--display);margin:0 0 4px}
+.sheet p{margin:0 0 14px;color:var(--muted)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:16px}
+.mc{height:46px;border-radius:11px;border:1.5px solid var(--line);border-bottom:5px solid var(--pc);background:var(--surface);font:600 14px var(--mono)}
+.mc.on{background:var(--pc);color:var(--surface);border-color:var(--pc)}
+.mc.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+.mc.warn{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.mc.bad{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.mc.flag{box-shadow:0 0 0 3px var(--marker)}
+.mc.cur{outline:3px solid var(--ink);outline-offset:1px}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap}
+.sheet .row .primary{margin-left:auto}
+@media (max-width:520px){.ptag .sub{display:none}.qrow{flex-wrap:nowrap;gap:10px}.qcard{padding:18px 16px 20px}.qfoot .ghost{padding:12px 12px}.qfoot .primary{min-width:0;padding:13px 18px}}
+</style>
+<header class="qhead">
+  <div class="wrap">
+    <div class="qrow">
+      <div class="qnum"><span id="qn">1</span><small>/ <span id="qt">50</span></small></div>
+      <span id="qpart" class="ptag"></span>
+      <span class="grow"></span>
+      <span id="timer" class="timer">00:00</span>
+      <button id="btn-map" class="ghost" type="button">Carte</button>
+    </div>
+    <div id="strip" class="strip" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap qmain">
+  <article id="qcard" class="qcard"></article>
+  <p class="keys">Clavier : touches a à f pour cocher ou décocher, Entrée pour valider ou passer à la suite, flèches pour naviguer.</p>
+</main>
+<footer class="qfoot">
+  <div class="wrap">
+    <button id="btn-prev" class="ghost" type="button">Précédent</button>
+    <button id="btn-flag" class="ghost" type="button" aria-pressed="false">Marquer</button>
+    <button id="btn-main" class="primary" type="button">Suivant</button>
+  </div>
+</footer>
+
+<div id="map" class="overlay" role="dialog" aria-modal="true" aria-label="Carte des questions" hidden>
+  <div class="sheet">
+    <h2>Carte des questions</h2>
+    <p id="map-info"></p>
+    <div id="mapgrid" class="mapgrid"></div>
+    <div class="row">
+      <button id="map-close" class="ghost" type="button">Retour</button>
+      <button id="map-finish" class="primary" type="button">Terminer</button>
+    </div>
+  </div>
+</div>
+<div id="confirm" class="overlay" role="alertdialog" aria-modal="true" aria-label="Terminer" hidden>
+  <div class="sheet">
+    <h2>Terminer maintenant ?</h2>
+    <p id="confirm-text"></p>
+    <div class="row">
+      <button id="confirm-no" class="ghost" type="button">Continuer</button>
+      <button id="confirm-yes" class="primary" type="button">Terminer quand même</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ ÉCRAN DE RÉSULTATS ============ -->
+<section id="s-result" class="screen" hidden>
+<style>
+.res{padding:40px 0 90px}
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin:6px 0 34px}
+.ring{position:relative;width:170px;height:170px;flex:none}
+.ring svg{width:100%;height:100%}
+.ring .bg{fill:none;stroke:var(--line);stroke-width:12}
+.ring .fg{fill:none;stroke:var(--rc);stroke-width:12;stroke-linecap:round;animation:ringin 1s ease-out}
+@keyframes ringin{from{stroke-dashoffset:326.73}}
+.rval{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rval b{font:700 2.1rem/1 var(--display)}
+.rval span{font:500 .9rem var(--mono);color:var(--muted)}
+.rsum{flex:1;min-width:240px}
+.rtitle{font:700 clamp(1.8rem,5vw,2.6rem)/1.08 var(--display);margin:0 0 6px;letter-spacing:-.02em}
+.rtitle mark{background:linear-gradient(transparent 74%,var(--marker) 74% 94%,transparent 94%);color:inherit}
+.rsum p{margin:0 0 12px;color:var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{font:600 12px var(--mono);padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface)}
+.tally .t-ok{border-color:var(--good);color:var(--good)}.tally .t-pa{border-color:var(--warn);color:var(--warn)}.tally .t-ko{border-color:var(--bad);color:var(--bad)}
+.res h2{font:700 1.2rem var(--display);margin:34px 0 14px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 64px;align-items:center;gap:12px}
+.bar .lab{font-weight:600;line-height:1.25}
+.bar .lab small{display:block;color:var(--muted);font-weight:400}
+.bar .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .fill{height:100%;border-radius:7px;background:var(--pc)}
+.bar .num{font:600 13px var(--mono);text-align:right}
+.weak{margin:16px 0 0;padding:12px 16px;border-left:5px solid var(--marker);background:var(--surface);border-radius:0 12px 12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.fl{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:.92rem}
+.fl[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl.open{margin-left:auto;border-style:dashed}
+.revs{display:grid;gap:10px}
+.rev{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--pc);border-radius:13px}
+.rev summary{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.rev summary::-webkit-details-marker{display:none}
+.rst{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:7px;border:1.5px solid currentColor}
+.rst.ok{color:var(--good)}.rst.partial{color:var(--warn)}.rst.ko{color:var(--bad)}.rst.none{color:var(--muted)}
+.rn{font:600 14px var(--mono)}
+.rt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.rt.mono{font:400 13px var(--mono)}
+.rp{font:600 13px var(--mono)}
+.rbody{padding:4px 16px 18px}
+.rbody .qtext{font-size:1.05rem}
+.sumbox{width:100%;min-height:150px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:400 13px/1.6 var(--mono);resize:vertical}
+.copyrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.copyrow span{color:var(--muted);font-size:.92rem}
+@media (max-width:560px){.bar{grid-template-columns:1fr 56px}.bar .track{grid-column:1 / -1;order:3}.rev summary{grid-template-columns:auto 1fr auto}.rev summary .rt{grid-column:1 / -1;order:5}}
+</style>
+<div id="res" class="wrap res"></div>
+</section>
+
+<script>
+/* QCM JavaScript : données des 50 questions.
+   Marqueurs : §code§ = code en ligne, **gras**. type : "s" = un seul choix, "m" = plusieurs choix.
+   answer = indices (à partir de 0) des bonnes réponses dans options. */
+const PARTS = [
+  { id: 1, tag: "P1–3", title: "Parties 1 à 3", sub: "Intro et sortie" },
+  { id: 2, tag: "P4", title: "Partie 4", sub: "Syntaxe et types" },
+  { id: 3, tag: "P5", title: "Partie 5", sub: "Opérateurs" },
+  { id: 4, tag: "P6", title: "Partie 6", sub: "Conditions" },
+  { id: 5, tag: "P7", title: "Partie 7", sub: "Boucles" },
+  { id: 6, tag: "P8", title: "Partie 8", sub: "Chaînes" },
+  { id: 7, tag: "P9", title: "Partie 9", sub: "Nombres et BigInt" },
+];
+
+const QUESTIONS = [
+  /* ---------- Parties 1 à 3 ---------- */
+  { id: 1, part: 1, type: "m",
+    text: "Lesquelles interprètent le texte reçu comme du **HTML** ?",
+    options: ["§innerHTML§", "§textContent§", "§innerText§", "§document.write()§"],
+    answer: [0, 3],
+    why: "§innerHTML§ et §document.write()§ lisent le texte comme du HTML. §textContent§ et §innerText§ l’affichent comme du texte brut." },
+  { id: 2, part: 1, type: "s",
+    text: "Ce code affiche :",
+    code: 'document.getElementById("zone").textContent = "<b>Salut</b>";',
+    options: ["rien n’est affiché", "Salut en gras", "§<b>Salut</b>§ tel quel", "une erreur"],
+    answer: [2],
+    why: "§textContent§ ne lit jamais de HTML : les balises s’affichent telles quelles. C’est aussi ce qui protège contre l’injection de HTML." },
+  { id: 3, part: 1, type: "s",
+    text: "Quelle balise charge correctement un fichier JavaScript externe ?",
+    options: ['§<script href="script.js"><\/script>§', '§<js src="script.js"></js>§', '§<script link="script.js"><\/script>§', '§<script name="script.js"><\/script>§', "Aucune de ces réponses"],
+    answer: [4],
+    why: 'La bonne forme est §<script src="script.js"><\/script>§. §href§, §link§, §name§ et une balise §<js>§ n’existent pas pour charger un script.' },
+
+  /* ---------- Partie 4 : syntaxe et types ---------- */
+  { id: 4, part: 2, type: "s",
+    text: "Ce code affiche :",
+    code: "console.log(x);\nvar x = 5;",
+    options: ["§undefined§", "§5§", "§null§", "§ReferenceError§"],
+    answer: [0],
+    why: "§var§ est hissé (hoisting) : la variable existe déjà, mais vaut §undefined§ avant sa ligne de déclaration." },
+  { id: 5, part: 2, type: "s",
+    text: "Ce code affiche :",
+    code: "console.log(y);\nlet y = 5;",
+    options: ["§null§", "§5§", "§undefined§", "§ReferenceError§"],
+    answer: [3],
+    why: "§let§ est hissé mais inutilisable avant sa déclaration (zone morte) : §ReferenceError§." },
+  { id: 6, part: 2, type: "m",
+    text: "Lesquelles provoquent une **erreur** ?",
+    options: ["§const a;§", "§let b; b = 2;§", "§const c = 1; c = 2;§", "§const d = []; d.push(1);§", "§let e = 3; e++;§"],
+    answer: [0, 2],
+    why: "§const a;§ : SyntaxError (une valeur est obligatoire). Réaffecter une §const§ : TypeError. Modifier le contenu d’un tableau §const§ est permis, et §let e = 3; e++;§ aussi." },
+  { id: 7, part: 2, type: "m",
+    text: "Quels noms de variables sont **valides** ?",
+    options: ["§_total§", "§$prix§", "§2eme§", "§class§", "§note-finale§", "§Note§"],
+    answer: [0, 1, 5],
+    why: "Un nom ne commence pas par un chiffre, ne contient pas de tiret et n’est pas un mot réservé (§class§). Le tiret bas, le dollar et les majuscules (§Note§) sont permis." },
+  { id: 8, part: 2, type: "s",
+    text: "§typeof null§ vaut :",
+    options: ['§"null"§', '§"undefined"§', '§"object"§', '§"number"§'],
+    answer: [2],
+    why: "Erreur historique du langage : §typeof null§ renvoie §\"object\"§." },
+  { id: 9, part: 2, type: "m",
+    text: 'Lesquelles valent §"object"§ ?',
+    options: ["§typeof null§", "§typeof []§", "§typeof {}§", "§typeof undefined§", "§typeof NaN§"],
+    answer: [0, 1, 2],
+    why: 'Le null, les tableaux et les objets sont de type §"object"§. §typeof undefined§ vaut §"undefined"§ et §typeof NaN§ vaut §"number"§.' },
+  { id: 10, part: 2, type: "s",
+    text: "La variable §inconnue§ n’a jamais été déclarée. Ce code provoque :",
+    code: "console.log(inconnue);",
+    options: ["§SyntaxError§", "§TypeError§", "§undefined§", "§ReferenceError§"],
+    answer: [3],
+    why: "Une variable jamais déclarée donne §ReferenceError: inconnue is not defined§." },
+
+  /* ---------- Partie 5 : opérateurs ---------- */
+  { id: 11, part: 3, type: "s",
+    text: "Cette expression vaut :",
+    code: '"5" + 3 - 1',
+    options: ["§52§", '§"531"§', "§7§", '§"52"§'],
+    answer: [0],
+    why: '§"5" + 3§ donne §"53"§ (concaténation), puis §-§ convertit en nombre : 53 - 1 = 52, un nombre et non la chaîne §"52"§.' },
+  { id: 12, part: 3, type: "s",
+    text: "Cette expression vaut :",
+    code: "10 % 4 ** 2",
+    options: ["§4§", "§36§", "§10§", "§2§"],
+    answer: [2],
+    why: "§**§ passe avant §%§ : 4 ** 2 = 16, puis 10 % 16 = 10. (Avec des parenthèses, §(10 % 4) ** 2§ donnerait 4.)" },
+  { id: 13, part: 3, type: "m",
+    text: "Lesquelles sont §true§ ?",
+    options: ['§"5" == 5§', '§"5" === 5§', "§null == undefined§", "§null === undefined§", "§NaN == NaN§", '§0 == ""§'],
+    answer: [0, 2, 5],
+    why: "§==§ convertit les types : §\"5\" == 5§, §null == undefined§ et §0 == \"\"§ sont vrais. §===§ compare aussi le type, et §NaN§ n’est égal à rien, même pas à lui-même." },
+  { id: 14, part: 3, type: "s",
+    text: "Ce code affiche :",
+    code: "console.log(0 ?? 10, 0 || 10);",
+    options: ["§10 10§", "§0 0§", "§10 0§", "§0 10§"],
+    answer: [3],
+    why: "§??§ ne remplace que §null§ et §undefined§ : §0 ?? 10§ vaut 0. §||§ remplace toute valeur falsy : §0 || 10§ vaut 10." },
+  { id: 15, part: 3, type: "s",
+    text: "Ce code affiche :",
+    code: "let a = 5;\nlet b = a++ + ++a;\nconsole.log(b);",
+    options: ["§12§", "§10§", "§11§", "§13§"],
+    answer: [0],
+    why: "§a++§ donne 5 (puis a vaut 6), §++a§ donne 7 : 5 + 7 = 12." },
+  { id: 16, part: 3, type: "m",
+    text: "Lesquelles valent la **chaîne** §\"13\"§ ?",
+    options: ['§"1" + 3§', '§1 + "3"§', '§1 + 3 + ""§', '§"" + 1 + 3§', '§"14" - 1§'],
+    answer: [0, 1, 3],
+    why: '§"1" + 3§, §1 + "3"§ et §"" + 1 + 3§ donnent la chaîne §"13"§. §1 + 3 + ""§ donne §"4"§. §"14" - 1§ vaut 13, mais c’est un nombre.' },
+  { id: 17, part: 3, type: "s",
+    text: "Ce code affiche :",
+    code: 'let user = null;\nconsole.log(user?.nom ?? "Anonyme");',
+    options: ["§null§", '§"Anonyme"§', "§undefined§", "§TypeError§"],
+    answer: [1],
+    why: "§user?.nom§ renvoie §undefined§ si §user§ est null (pas d’erreur), puis §??§ donne la valeur par défaut." },
+  { id: 18, part: 3, type: "s",
+    text: "Ce code affiche :",
+    code: "let n = null;\nn ||= 5;\nn &&= n + 1;\nconsole.log(n);",
+    options: ["§5§", "§11§", "§6§", "§null§"],
+    answer: [2],
+    why: "§n ||= 5§ : n était null, il devient 5. §n &&= n + 1§ : n est truthy, il devient 6." },
+
+  /* ---------- Partie 6 : conditions ---------- */
+  { id: 19, part: 4, type: "m",
+    text: "Quelles valeurs sont **falsy** ?",
+    options: ["§0§", '§"0"§', "§[]§", '§""§', "§NaN§", "§{}§"],
+    answer: [0, 3, 4],
+    why: '§0§, §""§ et §NaN§ sont falsy (comme §null§, §undefined§, §false§). §"0"§, §[]§ et §{}§ sont truthy.' },
+  { id: 20, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'if ("false") {\n  console.log("A");\n} else {\n  console.log("B");\n}',
+    options: ["§B§", "§A§", "une erreur", "rien"],
+    answer: [1],
+    why: "Une chaîne non vide est truthy, même §\"false\"§ : le bloc §if§ s’exécute." },
+  { id: 21, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'let x = 2;\nswitch (x) {\n  case 1: console.log("un");\n  case 2: console.log("deux");\n  case 3: console.log("trois"); break;\n  default: console.log("autre");\n}',
+    options: ["§deux§", "§trois§", "§deux§, §trois§ puis §autre§", "§deux§ puis §trois§"],
+    answer: [3],
+    why: "Sans §break§, §case 2§ continue dans §case 3§ (fallthrough), puis le §break§ arrête : deux, puis trois." },
+  { id: 22, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'const v = "2";\nswitch (v) {\n  case 2: console.log("nombre"); break;\n  default: console.log("autre");\n}',
+    options: ["§nombre§", "§nombre§ puis §autre§", "une erreur", "rien n’est affiché", "Aucune de ces réponses"],
+    answer: [4],
+    why: "§switch§ compare en strict (§===§) : §\"2\"§ n’est pas §2§. C’est donc §default§ qui s’exécute et affiche §autre§, une réponse qui n’est pas proposée." },
+  { id: 23, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'console.log(0 && "a" || "b" && "c");',
+    options: ['§"c"§', "§0§", '§"a"§', '§"b"§'],
+    answer: [0],
+    why: '§&&§ passe avant §||§ : §0 && "a"§ vaut 0, §"b" && "c"§ vaut §"c"§, puis §0 || "c"§ vaut §"c"§.' },
+  { id: 24, part: 4, type: "m",
+    text: "Lesquelles de ces conditions sont équivalentes à :",
+    code: "if (!(a > 5 && b < 3))",
+    options: ["§if (a <= 5 || b >= 3)§", "§if (a <= 5 && b >= 3)§", "§if (!(a > 5) || !(b < 3))§", "§if (a < 5 || b > 3)§"],
+    answer: [0, 2],
+    why: "Loi de De Morgan : §!(A && B)§ égale §!A || !B§, donc §a <= 5 || b >= 3§. Avec §&&§ ou des bornes fausses, ce n’est plus équivalent." },
+  { id: 25, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'let note = 12;\nconsole.log(note >= 10 ? note >= 15 ? "TB" : "Passable" : "Ajourné");',
+    options: ['§"TB"§', '§"Ajourné"§', '§"Passable"§', "une erreur"],
+    answer: [2],
+    why: "§note >= 10§ est vrai, puis §note >= 15§ est faux : le ternaire interne donne §\"Passable\"§." },
+  { id: 26, part: 4, type: "s",
+    text: "Ce code affiche :",
+    code: 'let x = 3;\nif (x = 5) { console.log("A"); } else { console.log("B"); }\nconsole.log(x);',
+    options: ["§A§ puis §5§", "§A§ puis §3§", "§B§ puis §3§", "une erreur"],
+    answer: [0],
+    why: "§x = 5§ est une affectation qui vaut 5 (truthy) : on entre dans le §if§, et x vaut désormais 5. Pour comparer, il faut §===§." },
+
+  /* ---------- Partie 7 : boucles ---------- */
+  { id: 27, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: "for (let i = 0; i < 3; i++) {}\nconsole.log(i);",
+    options: ["§3§", "§ReferenceError§", "§2§", "§undefined§"],
+    answer: [1],
+    why: "Avec §let§, §i§ n’existe que dans la boucle : après, §ReferenceError§. (Avec §var§, on aurait obtenu 3.)" },
+  { id: 28, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: 'let s = "";\nfor (let i = 1; i <= 5; i++) {\n  if (i === 3) continue;\n  if (i === 5) break;\n  s += i;\n}\nconsole.log(s);',
+    options: ['§"1245"§', '§"12"§', '§"1234"§', '§"124"§'],
+    answer: [3],
+    why: "Pour i = 3, §continue§ saute l’ajout. Pour i = 5, §break§ s’arrête avant d’ajouter. Il reste 1, 2 et 4." },
+  { id: 29, part: 5, type: "m",
+    text: "Quelles boucles **se terminent** ?",
+    options: ["§for (let i = 0; i < 5; i--) {}§", "§let i = 0; while (i < 5) { i++; }§", "§let i = 0; do { } while (i < 5);§", "§for (let i = 10; i > 0; i -= 3) {}§", "§let i = 0; while (true) { if (i++ > 3) break; }§", "§for (;;) {}§"],
+    answer: [1, 3, 4],
+    why: "§i--§ s’éloigne de 5 (infinie), le §do...while§ ne modifie jamais i (infinie), §for (;;)§ n’a aucune condition d’arrêt. Se terminent : §i++§, §10, 7, 4, 1, -2§ et le §break§." },
+  { id: 30, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: 'for (const k in ["a", "b"]) {\n  console.log(k + 1);\n}',
+    options: ["§01§ puis §11§", "§a1§ puis §b1§", "§1§ puis §2§", "§NaN§ puis §NaN§"],
+    answer: [0],
+    why: "§for...in§ parcourt les clés, qui sont des chaînes : §\"0\" + 1§ vaut §\"01\"§, §\"1\" + 1§ vaut §\"11\"§." },
+  { id: 31, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: "const o = { a: 1, b: 2 };\nfor (const x of o) console.log(x);",
+    options: ["§1§ puis §2§", "§a§ puis §b§", "§undefined§ puis §undefined§", "§TypeError§"],
+    answer: [3],
+    why: "Un objet simple n’est pas itérable : §for...of§ lance §TypeError§. (Pour un objet, on utilise §for...in§ ou §Object.keys§.)" },
+  { id: 32, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: "let n = 0;\ndo { n += 2; } while (n < 0);\nconsole.log(n);",
+    options: ["§0§", "une boucle infinie", "§2§", "§undefined§"],
+    answer: [2],
+    why: "§do...while§ s’exécute au moins une fois : n passe à 2, puis la condition §n < 0§ est fausse." },
+  { id: 33, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: 'function f() {\n  try { return "A"; }\n  finally { console.log("B"); }\n}\nconsole.log(f());',
+    options: ["§B§ puis §A§", "§A§ puis §B§", "§A§ seul", "§B§ seul"],
+    answer: [0],
+    why: "§finally§ s’exécute toujours, avant que la valeur du §return§ soit rendue : §B§ s’affiche, puis §A§." },
+  { id: 34, part: 5, type: "s",
+    text: "Ce code affiche :",
+    code: "let c = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break;\n    c++;\n  }\n}\nconsole.log(c);",
+    options: ["§1§", "§9§", "§3§", "§6§"],
+    answer: [2],
+    why: "§break§ ne sort que de la boucle interne : un seul §c++§ par tour externe, et il y a 3 tours externes." },
+
+  /* ---------- Partie 8 : chaînes ---------- */
+  { id: 35, part: 6, type: "s",
+    text: "Ce code affiche :",
+    code: 'let s = "web";\ns.toUpperCase();\nconsole.log(s);',
+    options: ['§"WEB"§', "§undefined§", "une erreur", '§"web"§'],
+    answer: [3],
+    why: "Les chaînes sont immuables : §toUpperCase()§ renvoie une nouvelle chaîne. Sans §s = s.toUpperCase()§, §s§ ne change pas." },
+  { id: 36, part: 6, type: "s",
+    text: "Cette expression vaut :",
+    code: '"Marrakech".slice(-4, -1)',
+    options: ['§"ech"§', '§"kec"§', '§"kech"§', '§"akec"§'],
+    answer: [1],
+    why: "Marrakech : M0 a1 r2 r3 a4 k5 e6 c7 h8. §-4§ correspond à l’indice 5, §-1§ à l’indice 8 (exclu) : §\"kec\"§." },
+  { id: 37, part: 6, type: "m",
+    text: "Lesquelles renvoient §-1§ ?",
+    options: ['§"web".indexOf("css")§', '§"web".indexOf("web")§', '§"web".lastIndexOf("x")§', '§"web".indexOf("W")§', '§"web".includes("w")§'],
+    answer: [0, 2, 3],
+    why: "§indexOf§ et §lastIndexOf§ renvoient -1 quand rien n’est trouvé, et la casse compte (§\"W\"§). §indexOf(\"web\")§ renvoie 0, §includes§ renvoie un booléen." },
+  { id: 38, part: 6, type: "s",
+    text: "Cette expression vaut :",
+    code: '"banana".replaceAll("an", "*")',
+    options: ['§"b*ana"§', '§"b*a*a"§', '§"b**a"§', '§"b**"§'],
+    answer: [2],
+    why: "§replaceAll§ remplace toutes les occurrences de §an§ : b, puis §*§, §*§, puis a, soit §\"b**a\"§." },
+  { id: 39, part: 6, type: "s",
+    text: "Ce code affiche :",
+    code: 'console.log("3" + 4 + 5, 3 + 4 + "5");',
+    options: ["§12 12§", "§12 75§", "§345 345§", "§345 75§"],
+    answer: [3],
+    why: '§"3" + 4 + 5§ donne §"345"§ (concaténation de gauche à droite). §3 + 4 + "5"§ donne d’abord 7, puis §"75"§.' },
+  { id: 40, part: 6, type: "s",
+    text: "Cette expression vaut :",
+    code: '"7".padStart(4, "ab")',
+    options: ['§"aba7"§', '§"ab7"§', '§"abab7"§', '§"7aba"§'],
+    answer: [0],
+    why: "§padStart(4, \"ab\")§ ajoute 3 caractères de remplissage à gauche (§aba§, en répétant §ab§ puis en coupant) : §\"aba7\"§." },
+  { id: 41, part: 6, type: "m",
+    text: "Pour mettre la 1re lettre de §mot = \"javascript\"§ en majuscule, sans toucher au reste, lesquelles marchent ?",
+    options: ['§mot[0] = "J";§', "§mot = mot[0].toUpperCase() + mot.slice(1);§", "§mot = mot.charAt(0).toUpperCase() + mot.substring(1);§", "§mot = mot.toUpperCase();§", '§mot = "J" + mot.slice(1);§'],
+    answer: [1, 2, 4],
+    why: "Une chaîne est immuable : §mot[0] = \"J\"§ ne fait rien, et §toUpperCase()§ seul met tout en majuscules. Les trois autres construisent une nouvelle chaîne puis l’affectent." },
+  { id: 42, part: 6, type: "s",
+    text: "Cette expression vaut :",
+    code: '"".split(" ").length',
+    options: ["§0§", "§undefined§", "§1§", "une erreur"],
+    answer: [2],
+    why: "§\"\".split(\" \")§ renvoie §[\"\"]§, un tableau d’un élément vide : sa longueur est 1." },
+
+  /* ---------- Partie 9 : nombres et BigInt ---------- */
+  { id: 43, part: 7, type: "m",
+    text: "Lesquelles sont §true§ ?",
+    options: ["§0.1 + 0.2 === 0.3§", "§Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON§", '§(0.1 + 0.2).toFixed(2) === "0.30"§', "§(0.1 + 0.2).toFixed(2) === 0.3§", '§isNaN("abc")§'],
+    answer: [1, 2, 4],
+    why: "§0.1 + 0.2§ vaut 0.30000000000000004. Comparer avec §EPSILON§ est correct. §toFixed§ renvoie une chaîne : égale à §\"0.30\"§, mais pas au nombre 0.3. §isNaN(\"abc\")§ convertit d’abord, donc vrai." },
+  { id: 44, part: 7, type: "s",
+    text: "Ce code affiche :",
+    code: 'console.log(Number(""), Number(" "), Number(null), Number(undefined));',
+    options: ["§NaN NaN 0 NaN§", "§0 0 0 NaN§", "§0 NaN NaN NaN§", "§0 0 NaN NaN§"],
+    answer: [1],
+    why: "§Number(\"\")§, §Number(\" \")§ et §Number(null)§ valent 0 (piège des champs vides). Seul §Number(undefined)§ vaut NaN." },
+  { id: 45, part: 7, type: "s",
+    text: "Cette expression vaut :",
+    code: 'parseInt("08 jours") + parseFloat("1.5.3")',
+    options: ["§NaN§", "§9§", '§"81.5"§', "§9.5§"],
+    answer: [3],
+    why: "§parseInt(\"08 jours\")§ lit le début : 8. §parseFloat(\"1.5.3\")§ s’arrête au 2e point : 1.5. Donc 8 + 1.5 = 9.5." },
+  { id: 46, part: 7, type: "m",
+    text: "Lesquelles sont **vraies** ?",
+    options: ['§typeof NaN === "number"§', "§NaN === NaN§", '§Number.isNaN("abc")§', '§isNaN("abc")§', "§Number.isInteger(5.0)§", '§Number.isInteger("5")§'],
+    answer: [0, 3, 4],
+    why: '§typeof NaN§ est §"number"§. §isNaN("abc")§ convertit puis renvoie true, alors que §Number.isNaN("abc")§ reste false. §Number.isInteger("5")§ est false (c’est une chaîne).' },
+  { id: 47, part: 7, type: "s",
+    text: "Cette expression vaut :",
+    code: "(9.656).toFixed(2) + 1",
+    options: ["§10.66§", "§10.656§", '§"9.661"§', "§NaN§"],
+    answer: [2],
+    why: "§toFixed§ renvoie une chaîne : §\"9.66\" + 1§ concatène et donne §\"9.661\"§. Pour continuer à calculer, il faut rester sur les nombres." },
+  { id: 48, part: 7, type: "s",
+    text: "Ce code affiche :",
+    code: "console.log(5 & 3, 5 | 3, 5 ^ 3);",
+    options: ["§15 8 2§", "§1 7 6§", "§1 7 2§", "§3 5 6§"],
+    answer: [1],
+    why: "5 = 101 et 3 = 011. ET : 001 (1). OU : 111 (7). XOR : 110 (6)." },
+  { id: 49, part: 7, type: "m",
+    text: "Lesquelles lancent un **TypeError** ?",
+    options: ["§5n + 1§", "§5n + 1n§", "§Math.max(1n, 2n)§", "§5n / 2n§", "§BigInt(1.5)§", "§+5n§"],
+    answer: [0, 2, 5],
+    why: "§5n + 1§ (mélange), §Math.max§ avec un BigInt et §+5n§ lancent un TypeError. §BigInt(1.5)§ lance une RangeError (piège), §5n / 2n§ donne §2n§ et §5n + 1n§ donne §6n§." },
+  { id: 50, part: 7, type: "s",
+    text: "Ce code affiche :",
+    code: "console.log(\n  9007199254740992 === 9007199254740993,\n  9007199254740992n === 9007199254740993n\n);",
+    options: ["§true false§", "§true true§", "§false false§", "§false true§"],
+    answer: [0],
+    why: "Au-delà de 2⁵³, §Number§ n’est plus exact : les deux entiers sont confondus (true). Les BigInt restent exacts (false)." },
+];
+
+/* Barème : choix unique = 1 ; plusieurs choix = 1 si exact, 0,5 si rien de faux mais incomplet, 0 sinon. */
+function scoreOf(q, chosen) {
+  const good = new Set(q.answer);
+  const picked = Array.from(new Set(chosen || []));
+  if (picked.length === 0) return { pts: 0, status: "none" };
+  const wrong = picked.filter((i) => !good.has(i)).length;
+  const right = picked.length - wrong;
+  if (wrong === 0 && right === good.size) return { pts: 1, status: "ok" };
+  if (q.type === "m" && wrong === 0 && right > 0) return { pts: 0.5, status: "partial" };
+  return { pts: 0, status: "ko" };
+}
+
+if (typeof module !== "undefined") module.exports = { PARTS, QUESTIONS, scoreOf };
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var LET = "abcdef";
+  var pc = function (n) { return "var(--p" + n + ")"; };
+  var nf = function (n) { return String(n).replace(".", ","); };
+  var mmss = function (ms) { var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var fmt = function (s) { return esc(s).replace(/§([^§]+)§/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); };
+  var plain = function (s) { return String(s).replace(/§/g, "").replace(/\*\*/g, ""); };
+  var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  /* ----- coloration du code ----- */
+  var RE = /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?n?\b)|(\b(?:let|const|var|function|return|if|else|for|while|do|switch|case|break|continue|default|try|catch|finally|of|in|typeof)\b)|(\b(?:true|false|null|undefined|NaN|Infinity)\b)|(\b(?:console|Math|Number|BigInt|document)\b)|([A-Za-z_$][\w$]*)(?=\()/g;
+  function hl(src) {
+    var out = "", last = 0, m;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var cls = m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : m[4] ? "k" : m[5] ? "v" : m[6] ? "o" : "f";
+      out += '<span class="t-' + cls + '">' + esc(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(src.slice(last));
+  }
+  function codeHTML(code) {
+    var lines = code.split("\n").map(function (l, i) { return '<span class="ln"><i>' + (i + 1) + "</i>" + hl(l) + "</span>"; }).join("");
+    return '<div class="code"><div class="bar">script.js</div><pre><code>' + lines + "</code></pre></div>";
+  }
+
+  /* ----- état ----- */
+  var S = null, curScreen = "start", tick = null;
+  var cfg = { mode: "exam", parts: new Set(PARTS.map(function (p) { return p.id; })), shufQ: false, shufO: false };
+  var cur = function () { return QUESTIONS[S.list[S.idx] - 1]; };
+
+  function show(name) {
+    curScreen = name;
+    ["start", "quiz", "result"].forEach(function (n) { $("#s-" + n).hidden = n !== name; });
+    window.scrollTo(0, 0);
+  }
+
+  /* ----- accueil ----- */
+  function buildStart() {
+    var box = $("#chips");
+    box.innerHTML = "";
+    PARTS.forEach(function (p) {
+      var n = QUESTIONS.filter(function (q) { return q.part === p.id; }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.style.setProperty("--pc", pc(p.id));
+      b.setAttribute("aria-pressed", cfg.parts.has(p.id) ? "true" : "false");
+      b.innerHTML = '<span class="dot"></span><span><b>' + esc(p.title) + "</b><small>" + esc(p.sub) + '</small></span><span class="n">' + n + "</span>";
+      b.addEventListener("click", function () {
+        if (cfg.parts.has(p.id)) cfg.parts.delete(p.id); else cfg.parts.add(p.id);
+        b.setAttribute("aria-pressed", cfg.parts.has(p.id) ? "true" : "false");
+        updateStart();
+      });
+      box.appendChild(b);
+    });
+    document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+      r.checked = r.value === cfg.mode;
+      r.addEventListener("change", function () { if (r.checked) cfg.mode = r.value; });
+    });
+    $("#o-shuf-q").checked = cfg.shufQ;
+    $("#o-shuf-o").checked = cfg.shufO;
+    $("#o-shuf-q").addEventListener("change", function (e) { cfg.shufQ = e.target.checked; });
+    $("#o-shuf-o").addEventListener("change", function (e) { cfg.shufO = e.target.checked; });
+    updateStart();
+  }
+  function updateStart() {
+    var n = QUESTIONS.filter(function (q) { return cfg.parts.has(q.part); }).length;
+    $("#start-n").textContent = n;
+    $("#btn-start").disabled = n === 0;
+    $("#st-note").hidden = n > 0;
+  }
+
+  /* ----- session ----- */
+  function startSession(ids, mode) {
+    var list = ids.slice();
+    if (cfg.shufQ) shuffle(list);
+    var opt = {};
+    list.forEach(function (id) {
+      var q = QUESTIONS[id - 1];
+      var o = q.options.map(function (_, i) { return i; });
+      if (cfg.shufO) {
+        shuffle(o);
+        var tail = o.filter(function (i) { return /^Aucune de ces/.test(q.options[i]); });
+        o = o.filter(function (i) { return tail.indexOf(i) < 0; }).concat(tail);
+      }
+      opt[id] = o;
+    });
+    S = { mode: mode, list: list, opt: opt, ans: {}, locked: {}, flag: {}, idx: 0, t0: Date.now(), t1: null, done: false };
+    show("quiz");
+    renderAll();
+    startTimer();
+  }
+  function startTimer() {
+    clearInterval(tick);
+    $("#timer").textContent = mmss(Date.now() - S.t0);
+    tick = setInterval(function () { if (S && !S.done) $("#timer").textContent = mmss(Date.now() - S.t0); }, 1000);
+  }
+
+  /* ----- rendu d'une question (jeu et correction) ----- */
+  function qBody(q, o) {
+    var marks = o.locked || o.review;
+    var multi = q.type === "m";
+    var h = '<div class="kindrow"><span class="kind' + (multi ? " multi" : "") + '">' + (multi ? "Plusieurs choix" : "Un seul choix") + '</span><span class="hintk">' + (multi ? "Coche tout ce qui est vrai." : "Une seule réponse est juste.") + "</span></div>";
+    h += '<p class="qtext">' + fmt(q.text) + "</p>";
+    if (q.code) h += codeHTML(q.code);
+    h += '<div class="opts" role="' + (multi ? "group" : "radiogroup") + '" aria-label="Réponses">';
+    o.order.forEach(function (oi, pos) {
+      var good = q.answer.indexOf(oi) >= 0, sel = o.chosen.indexOf(oi) >= 0;
+      var cls = "opt", tag = "";
+      if (sel && !marks) cls += " sel";
+      if (marks) {
+        if (good && sel) { cls += " ok sel"; tag = "Juste"; }
+        else if (good) { cls += " miss"; tag = multi ? "À cocher" : "Bonne réponse"; }
+        else if (sel) { cls += " bad sel"; tag = "Faux"; }
+      }
+      var inner = '<span class="ob' + (multi ? " sq" : "") + '">' + LET[pos] + '</span><span class="ot">' + fmt(q.options[oi]) + '</span><span class="oi">' + tag + "</span>";
+      if (o.review) h += '<div class="' + cls + '">' + inner + "</div>";
+      else h += '<button type="button" class="' + cls + '" data-i="' + pos + '" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + sel + '"' + (o.locked ? ' aria-disabled="true"' : "") + ">" + inner + "</button>";
+    });
+    h += "</div>";
+    if (marks) h += '<div class="why"><b>Explication</b><p>' + fmt(q.why) + "</p></div>";
+    return h;
+  }
+  function renderQuestion(focusPos) {
+    var q = cur(), card = $("#qcard");
+    card.style.setProperty("--pc", pc(q.part));
+    card.innerHTML = qBody(q, { order: S.opt[q.id], chosen: S.ans[q.id] || [], locked: !!S.locked[q.id], review: false });
+    card.querySelectorAll(".opt").forEach(function (b) { b.addEventListener("click", function () { pick(+b.dataset.i); }); });
+    if (focusPos != null) { var b = card.querySelector('.opt[data-i="' + focusPos + '"]'); if (b) b.focus({ preventScroll: true }); }
+  }
+  function renderHead() {
+    var q = cur(), p = PARTS[q.part - 1];
+    $("#qn").textContent = S.idx + 1;
+    $("#qt").textContent = S.list.length;
+    var t = $("#qpart");
+    t.style.setProperty("--pc", pc(p.id));
+    t.innerHTML = esc(p.tag) + '<span class="sub"> · ' + esc(p.sub) + "</span>";
+  }
+  function renderStrip() {
+    var el = $("#strip");
+    el.innerHTML = "";
+    S.list.forEach(function (id, i) {
+      var q = QUESTIONS[id - 1], c = document.createElement("i");
+      c.className = "cell";
+      c.style.setProperty("--pc", pc(q.part));
+      if (S.mode === "train" && S.locked[id]) {
+        var st = scoreOf(q, S.ans[id]).status;
+        c.classList.add(st === "ok" ? "good" : st === "partial" ? "warn" : "bad");
+      } else if ((S.ans[id] || []).length) c.classList.add("on");
+      if (S.flag[id]) c.classList.add("flag");
+      if (i === S.idx) c.classList.add("cur");
+      el.appendChild(c);
+    });
+  }
+  function renderFoot() {
+    var q = cur(), last = S.idx === S.list.length - 1;
+    var has = (S.ans[q.id] || []).length > 0, lk = !!S.locked[q.id];
+    var b = $("#btn-main");
+    if (S.mode === "train" && !lk) { b.textContent = "Valider"; b.disabled = !has; b.dataset.act = "validate"; }
+    else { b.disabled = false; b.dataset.act = last ? "finish" : "next"; b.textContent = last ? (S.mode === "train" ? "Voir le résultat" : "Terminer") : "Suivant"; }
+    $("#btn-prev").disabled = S.idx === 0;
+    var f = !!S.flag[q.id];
+    $("#btn-flag").setAttribute("aria-pressed", f ? "true" : "false");
+    $("#btn-flag").textContent = f ? "Marquée" : "Marquer";
+  }
+  function renderAll() { renderHead(); renderQuestion(); renderStrip(); renderFoot(); }
+
+  /* ----- actions ----- */
+  function pick(pos) {
+    var q = cur();
+    if (S.locked[q.id]) return;
+    var oi = S.opt[q.id][pos], a = (S.ans[q.id] || []).slice();
+    if (q.type === "s") a = [oi];
+    else { var k = a.indexOf(oi); if (k >= 0) a.splice(k, 1); else a.push(oi); }
+    S.ans[q.id] = a;
+    renderQuestion(pos); renderStrip(); renderFoot();
+  }
+  function validate() {
+    var q = cur();
+    if (!(S.ans[q.id] || []).length) return;
+    S.locked[q.id] = true;
+    renderQuestion(); renderStrip(); renderFoot();
+    var w = $("#qcard .why");
+    if (w && w.scrollIntoView) w.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function go(i) {
+    if (i < 0 || i >= S.list.length) return;
+    S.idx = i;
+    renderAll();
+    window.scrollTo(0, 0);
+  }
+  function mainAct() {
+    var a = $("#btn-main").dataset.act;
+    if (a === "validate") validate();
+    else if (a === "next") go(S.idx + 1);
+    else finishFlow();
+  }
+  function unanswered() { return S.list.filter(function (id) { return !(S.ans[id] || []).length; }).length; }
+  function finishFlow() {
+    var un = unanswered();
+    if (un > 0) { $("#confirm-text").textContent = un + (un > 1 ? " questions sont restées sans réponse et compteront 0." : " question est restée sans réponse et comptera 0."); $("#confirm").hidden = false; $("#confirm-yes").focus(); }
+    else finish();
+  }
+  function finish() {
+    S.done = true; S.t1 = Date.now();
+    clearInterval(tick);
+    $("#confirm").hidden = true; $("#map").hidden = true;
+    renderResults();
+    show("result");
+  }
+  function openMap() {
+    var g = $("#mapgrid");
+    g.innerHTML = "";
+    S.list.forEach(function (id, i) {
+      var q = QUESTIONS[id - 1], b = document.createElement("button");
+      b.type = "button"; b.className = "mc"; b.textContent = i + 1;
+      b.setAttribute("aria-label", "Question " + (i + 1));
+      b.style.setProperty("--pc", pc(q.part));
+      if (S.mode === "train" && S.locked[id]) { var st = scoreOf(q, S.ans[id]).status; b.classList.add(st === "ok" ? "good" : st === "partial" ? "warn" : "bad"); }
+      else if ((S.ans[id] || []).length) b.classList.add("on");
+      if (S.flag[id]) b.classList.add("flag");
+      if (i === S.idx) b.classList.add("cur");
+      b.addEventListener("click", function () { $("#map").hidden = true; go(i); });
+      g.appendChild(b);
+    });
+    var un = unanswered(), fl = S.list.filter(function (id) { return S.flag[id]; }).length;
+    var ra = S.list.length - un;
+    $("#map-info").textContent = ra + (ra > 1 ? " répondues" : " répondue") + " · " + un + " sans réponse · " + fl + (fl > 1 ? " marquées" : " marquée");
+    $("#map").hidden = false;
+  }
+
+  /* ----- résultats ----- */
+  var STATUS = { ok: "Juste", partial: "Partiel", ko: "Faux", none: "Sans réponse" };
+  function renderResults() {
+    var rows = S.list.map(function (id) { var q = QUESTIONS[id - 1], r = scoreOf(q, S.ans[id]); return { q: q, pts: r.pts, status: r.status }; });
+    var n = rows.length, total = rows.reduce(function (a, r) { return a + r.pts; }, 0);
+    var ratio = total / n, pct = Math.round(ratio * 100);
+    var cnt = { ok: 0, partial: 0, ko: 0, none: 0 };
+    rows.forEach(function (r) { cnt[r.status]++; });
+    var byPart = PARTS.map(function (p) {
+      var rr = rows.filter(function (r) { return r.q.part === p.id; });
+      return { p: p, n: rr.length, pts: rr.reduce(function (a, r) { return a + r.pts; }, 0) };
+    }).filter(function (x) { return x.n > 0; });
+    var verdict = pct >= 90 ? "Excellent" : pct >= 75 ? "Très bien" : pct >= 60 ? "Bien" : pct >= 50 ? "Passable" : "À retravailler";
+    var rc = pct >= 75 ? "var(--good)" : pct >= 50 ? "var(--warn)" : "var(--bad)";
+    var off = (326.73 * (1 - ratio)).toFixed(2);
+    var weak = byPart.filter(function (x) { return x.pts / x.n < 0.7; });
+    var h = '<p class="eyebrow">Résultat · ' + (S.mode === "exam" ? "examen" : "entraînement") + " · " + mmss(S.t1 - S.t0) + "</p>";
+    h += '<div class="rtop"><div class="ring" style="--rc:' + rc + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="' + off + '" transform="rotate(-90 60 60)"/></svg><div class="rval"><b>' + nf(total) + "</b><span>/ " + n + "</span></div></div>";
+    h += '<div class="rsum"><h1 class="rtitle"><mark>' + verdict + "</mark></h1><p>" + pct + " % de réussite</p>";
+    h += '<div class="tally"><span class="t-ok">' + cnt.ok + " justes</span><span class=\"t-pa\">" + cnt.partial + " partielles</span><span class=\"t-ko\">" + cnt.ko + " fausses</span><span>" + cnt.none + " sans réponse</span></div></div></div>";
+    h += "<h2>Par partie</h2><div class=\"bars\">";
+    byPart.forEach(function (x) {
+      h += '<div class="bar" style="--pc:' + pc(x.p.id) + '"><div class="lab">' + esc(x.p.title) + "<small>" + esc(x.p.sub) + '</small></div><div class="track"><div class="fill" style="width:' + Math.round(x.pts / x.n * 100) + '%"></div></div><div class="num">' + nf(x.pts) + " / " + x.n + "</div></div>";
+    });
+    h += "</div>";
+    h += '<p class="weak">' + (weak.length ? "<b>À revoir :</b> " + weak.map(function (x) { return esc(x.p.title) + " (" + esc(x.p.sub) + ")"; }).join(", ") + "." : "<b>Aucune partie sous 70 %.</b> Continue comme ça.") + "</p>";
+    var redo = rows.filter(function (r) { return r.status !== "ok"; });
+    h += '<div class="actions"><button id="r-again" class="primary" type="button">Recommencer</button><button id="r-redo" class="ghost" type="button"' + (redo.length ? "" : " disabled") + '>Refaire les ' + redo.length + ' à revoir</button><button id="r-home" class="ghost" type="button">Changer les réglages</button></div>';
+    h += "<h2>Correction détaillée</h2>";
+    h += '<div class="filters" id="filters"><button type="button" class="fl" data-f="all" aria-pressed="false">Toutes (' + n + ')</button><button type="button" class="fl" data-f="todo" aria-pressed="false">À revoir (' + redo.length + ')</button><button type="button" class="fl" data-f="flag" aria-pressed="false">Marquées (' + S.list.filter(function (id) { return S.flag[id]; }).length + ')</button><button type="button" class="fl open" id="r-open">Tout ouvrir</button></div>';
+    h += '<div class="revs" id="revs">';
+    rows.forEach(function (r) {
+      var q = r.q, first = q.code ? q.code.split("\n")[0] : plain(q.text);
+      h += '<details class="rev" data-s="' + r.status + '" data-f="' + (S.flag[q.id] ? 1 : 0) + '" style="--pc:' + pc(q.part) + '"><summary><span class="rst ' + r.status + '">' + STATUS[r.status] + '</span><span class="rn">Q' + q.id + '</span><span class="rt' + (q.code ? " mono" : "") + '">' + esc(first) + '</span><span class="rp">' + nf(r.pts) + " / 1</span></summary><div class=\"rbody\">" + qBody(q, { order: S.opt[q.id], chosen: S.ans[q.id] || [], locked: true, review: true }) + "</div></details>";
+    });
+    h += "</div>";
+    h += "<h2>Résumé à coller dans le chat</h2>";
+    h += '<textarea id="sumtxt" class="sumbox" readonly></textarea><div class="copyrow"><button id="r-copy" class="ghost" type="button">Copier le résumé</button><span id="r-msg" role="status"></span></div>';
+    var root = $("#res");
+    root.innerHTML = h;
+    $("#sumtxt").value = summaryText(rows, total, n, byPart);
+
+    $("#r-again").addEventListener("click", function () { startSession(S.list.slice(), S.mode); });
+    $("#r-redo").addEventListener("click", function () { startSession(redo.map(function (r) { return r.q.id; }), "train"); });
+    $("#r-home").addEventListener("click", function () { buildStartRefresh(); show("start"); });
+    var apply = function (f) {
+      document.querySelectorAll("#filters .fl[data-f]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); });
+      document.querySelectorAll("#revs .rev").forEach(function (d) {
+        var ok = f === "all" || (f === "todo" && d.dataset.s !== "ok") || (f === "flag" && d.dataset.f === "1");
+        d.hidden = !ok;
+      });
+    };
+    document.querySelectorAll("#filters .fl[data-f]").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.f); }); });
+    apply(redo.length ? "todo" : "all");
+    $("#r-open").addEventListener("click", function () {
+      var ds = Array.prototype.filter.call(document.querySelectorAll("#revs .rev"), function (d) { return !d.hidden; });
+      var allOpen = ds.every(function (d) { return d.open; });
+      ds.forEach(function (d) { d.open = !allOpen; });
+      $("#r-open").textContent = allOpen ? "Tout ouvrir" : "Tout fermer";
+    });
+    $("#r-copy").addEventListener("click", function () {
+      var ta = $("#sumtxt"), msg = $("#r-msg");
+      var fallback = function () { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } msg.textContent = ok ? "Copié." : "Sélectionné : fais Ctrl+C."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = "Copié."; }, fallback);
+      else fallback();
+    });
+  }
+  function summaryText(rows, total, n, byPart) {
+    var L = [];
+    L.push("QCM JavaScript · " + (S.mode === "exam" ? "examen" : "entraînement") + " · " + nf(total) + " / " + n + " (" + Math.round(total / n * 100) + " %) · " + mmss(S.t1 - S.t0));
+    L.push("Par partie : " + byPart.map(function (x) { return x.p.tag + " " + nf(x.pts) + "/" + x.n; }).join(" · "));
+    var bad = rows.filter(function (r) { return r.status !== "ok"; });
+    if (!bad.length) L.push("Aucune erreur.");
+    else {
+      L.push("À revoir (" + bad.length + ") :");
+      bad.forEach(function (r) {
+        var ch = (S.ans[r.q.id] || []).map(function (i) { return plain(r.q.options[i]).slice(0, 40); }).join(" + ") || "aucune";
+        L.push("- Q" + r.q.id + " " + ({ ko: "faux", partial: "partiel", none: "sans réponse" })[r.status] + " (choisi : " + ch + ")");
+      });
+    }
+    return L.join("\n");
+  }
+  function buildStartRefresh() {
+    document.querySelectorAll("#chips .chip").forEach(function (b, i) { b.setAttribute("aria-pressed", cfg.parts.has(PARTS[i].id) ? "true" : "false"); });
+    updateStart();
+  }
+
+  /* ----- événements ----- */
+  $("#btn-start").addEventListener("click", function () {
+    var ids = QUESTIONS.filter(function (q) { return cfg.parts.has(q.part); }).map(function (q) { return q.id; });
+    if (ids.length) startSession(ids, cfg.mode);
+  });
+  $("#btn-main").addEventListener("click", mainAct);
+  $("#btn-prev").addEventListener("click", function () { go(S.idx - 1); });
+  $("#btn-flag").addEventListener("click", function () { var q = cur(); S.flag[q.id] = !S.flag[q.id]; renderStrip(); renderFoot(); });
+  $("#btn-map").addEventListener("click", openMap);
+  $("#map-close").addEventListener("click", function () { $("#map").hidden = true; });
+  $("#map-finish").addEventListener("click", function () { $("#map").hidden = true; finishFlow(); });
+  $("#confirm-no").addEventListener("click", function () { $("#confirm").hidden = true; });
+  $("#confirm-yes").addEventListener("click", finish);
+  document.addEventListener("keydown", function (e) {
+    if (!S || curScreen !== "quiz" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!$("#map").hidden || !$("#confirm").hidden) { if (e.key === "Escape") { $("#map").hidden = true; $("#confirm").hidden = true; } return; }
+    var t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    var k = e.key.toLowerCase(), q = cur(), ix = LET.indexOf(k);
+    if (k.length === 1 && ix >= 0 && ix < q.options.length) { e.preventDefault(); pick(ix); }
+    else if (e.key === "Enter" && !(t && t.tagName === "BUTTON" && !t.classList.contains("opt"))) { e.preventDefault(); mainAct(); }
+    else if (e.key === "ArrowRight") go(S.idx + 1);
+    else if (e.key === "ArrowLeft") go(S.idx - 1);
+  });
+
+  /* ----- reprise après une mise à jour de la page ----- */
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () {
+    return S ? { S: S, screen: curScreen, cfg: { mode: cfg.mode, parts: Array.from(cfg.parts), shufQ: cfg.shufQ, shufO: cfg.shufO } } : null;
+  });
+  function boot(d) {
+    if (d && d.cfg) { cfg.mode = d.cfg.mode; cfg.parts = new Set(d.cfg.parts); cfg.shufQ = d.cfg.shufQ; cfg.shufO = d.cfg.shufO; }
+    buildStart();
+    if (d && d.S && d.screen && d.screen !== "start") {
+      S = d.S;
+      if (d.screen === "quiz" && !S.done) { show("quiz"); renderAll(); startTimer(); }
+      else if (S.done) { renderResults(); show("result"); }
+      else show("start");
+    } else show("start");
+  }
+  if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
