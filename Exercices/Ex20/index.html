@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuteur</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="card">
+        <h1>Minuteur</h1>
+
+        <div class="input-group">
+            <label for="duree">Durée (en secondes)</label>
+            <input type="number" id="duree" min="1" step="1" placeholder="Exemple : 60">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-demarrer">Démarrer</button>
+            <button type="button" id="btn-pause">Pause</button>
+            <button type="button" id="btn-reinitialiser">Réinitialiser</button>
+        </div>
+
+        <div class="results" aria-live="polite">
+            <p id="erreur"></p>
+            <p id="affichage"></p>
+            <p id="etat"></p>
+        </div>
+    </main>
+</body>
+</html>

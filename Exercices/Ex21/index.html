@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="card">
+        <h1>Notification</h1>
+
+        <div class="input-group">
+            <label for="message">Message</label>
+            <input type="text" id="message" placeholder="Saisissez votre message">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-afficher">Afficher</button>
+            <button type="button" id="btn-effacer">Effacer</button>
+        </div>
+
+        <div class="results" aria-live="polite">
+            <p id="erreur"></p>
+            <p id="notification"></p>
+            <p id="info"></p>
+        </div>
+    </main>
+</body>
+</html>

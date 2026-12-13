@@ -7,34 +7,35 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 
 ```
 .
-├── Exercices/
-│   └── Ex1/ ... Ex19/    index.html + style.css + script.js
-└── Quiz/                 QCM interactifs (pages HTML autonomes)
+└── Exercices/
+    └── Ex1/ ... Ex21/    index.html + style.css + script.js
 ```
 
 ## Exercices
 
-| Exercice | Sujet                       | Notions                                                                                                                 |
-| -------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                                                       |
-| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                                                    |
-| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                                                    |
-| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                                                    |
-| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                                                             |
-| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites)                                |
-| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                                                          |
-| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur                                              |
-| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                                                      |
-| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire                                           |
-| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                                               |
-| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)                                   |
-| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse                                       |
-| Ex14     | Facture avec TVA            | `Number()`, `Number.isNaN`, `Number.isInteger`, `toFixed(2)`, validation en cascade (vide, non numérique, hors limites) |
-| Ex15     | Convertisseur de bases      | `toString(2 / 8 / 16)`, `parseInt(texte, 2)`, opérateurs bit à bit `&` et `>>` (parité, bits à 1)                       |
-| Ex16     | Factorielle                 | `Number` vs `BigInt` (`1n`, `BigInt(i)`), `Number.isSafeInteger`, limites de précision                                  |
-| Ex17     | Calcul de la moyenne        | fonctions : paramètre rest `...notes`, `return` anticipés (mention), fonctions sans accès au DOM                        |
-| Ex18     | Opérations sur un nombre    | déclaration / expression / fléchée, callbacks, wrapper `() => traiter(...)`, nom de fonction (`name`)                   |
-| Ex19     | Calcul du total             | paramètres par défaut, `undefined` pour les déclencher, `return` d'un objet, destructuration                            |
+| Exercice | Sujet                       | Notions                                                                                                                                               |
+| -------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                                                                                     |
+| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                                                                                  |
+| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                                                                                  |
+| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                                                                                  |
+| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                                                                                           |
+| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites)                                                              |
+| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                                                                                        |
+| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur                                                                            |
+| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                                                                                    |
+| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire                                                                         |
+| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                                                                             |
+| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)                                                                 |
+| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse                                                                     |
+| Ex14     | Facture avec TVA            | `Number()`, `Number.isNaN`, `Number.isInteger`, `toFixed(2)`, validation en cascade (vide, non numérique, hors limites)                               |
+| Ex15     | Convertisseur de bases      | `toString(2 / 8 / 16)`, `parseInt(texte, 2)`, opérateurs bit à bit `&` et `>>` (parité, bits à 1)                                                     |
+| Ex16     | Factorielle                 | `Number` vs `BigInt` (`1n`, `BigInt(i)`), `Number.isSafeInteger`, limites de précision                                                                |
+| Ex17     | Calcul de la moyenne        | fonctions : paramètre rest `...notes`, `return` anticipés (mention), fonctions sans accès au DOM                                                      |
+| Ex18     | Opérations sur un nombre    | déclaration / expression / fléchée, callbacks, wrapper `() => traiter(...)`, nom de fonction (`name`)                                                 |
+| Ex19     | Calcul du total             | paramètres par défaut, `undefined` pour les déclencher, `return` d'un objet, destructuration                                                          |
+| Ex20     | Minuteur                    | `setInterval` / `clearInterval`, identifiant gardé hors de la fonction, démarrer / pause / réinitialiser sans doubler le minuteur, `padStart` (MM:SS) |
+| Ex21     | Notification temporaire     | `setTimeout` + `setInterval` ensemble, annuler les anciens timers avant d'en relancer (`clearTimeout` + `clearInterval`)                              |
 
 ## Points clés retenus
 
@@ -118,6 +119,18 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Une **déclaration** (`function f() {}`) est remontée entièrement ; une **expression** (`const f = function () {}`) ne l'est pas : `ReferenceError` avec `const`, `TypeError: f is not a function` avec `var`.
 - Fonction fléchée : `return` implicite sans accolades ; avec `{ }` il faut écrire `return` ; pour renvoyer un objet, `() => ({ a: 1 })`. Parenthèses obligatoires pour 0 ou 2+ paramètres.
 - Une fléchée n'a ni `arguments` ni `new` ni hoisting : idéale pour les callbacks courts.
+
+### Résumé partie 2, chapitre 2 : les timers
+
+- `setTimeout(fn, ms)` exécute `fn` **une seule fois** après `ms` millisecondes ; `setInterval(fn, ms)` la répète toutes les `ms`, **sans fin**, tant qu'on ne l'arrête pas. `1000` ms = 1 s.
+- Les deux renvoient un **identifiant** à garder dans une variable pour pouvoir arrêter le timer : `clearTimeout(id)` ou `clearInterval(id)`. Déclarer cette variable **en dehors** de la fonction du clic (portée), sinon le bouton Stop ne la voit pas (`ReferenceError`).
+- Passer la fonction **sans parenthèses** (`setTimeout(afficher, 1000)`) ou avec une fléchée (`() => afficher("x")`) : `setTimeout(afficher(), 1000)` l'exécute tout de suite.
+- Un timer ne bloque pas le code : `setTimeout(f, 0)` s'exécute **après** la fin du code en cours. Le délai est un minimum, pas une garantie exacte.
+- `clearInterval` empêche les tours suivants, mais le tour en cours se termine.
+- Avant de relancer un `setInterval`, arrêter le précédent avec `clearInterval`, sinon plusieurs tournent en même temps (le compteur avance 2 fois plus vite).
+- Compte à rebours : `temps--` puis arrêter avec `if (temps <= 0)` (plus sûr que `=== 0`).
+- Un seul minuteur à la fois : garder l'identifiant dans une variable (`null` quand il est arrêté) et refuser de démarrer si `minuteur !== null`.
+- `setInterval` attend un premier intervalle avant le 1er tour : pour afficher tout de suite (horloge), appeler la fonction une fois, puis lancer le timer.
 
 ## Lancer un exercice
 
