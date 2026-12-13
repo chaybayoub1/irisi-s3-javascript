@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex24/    index.html + style.css + script.js
+    └── Ex1/ ... Ex27/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -39,6 +39,9 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex22     | Fiche étudiant              | objet `const` modifié de l'intérieur, crochets avec une clé dans une variable (`delete etudiant[cle]`), `Object.hasOwn` (pas `in`), `for...in`, `JSON.stringify` |
 | Ex23     | Compte bancaire             | méthodes et `this`, solde gardé dans l'objet, `bind` pour passer une méthode à `addEventListener`                                                                |
 | Ex24     | Registre d'étudiants        | fonction constructeur et `new`, méthodes sur `prototype` (partagées), statistiques avec une boucle `for`                                                         |
+| Ex25     | Comparateur let / var       | `for (let ...)` contre `for (var ...)` avec `setTimeout` (1, 2, 3 contre n + 1 répété), annuler les anciens timers                                               |
+| Ex26     | Chasse aux bugs de portée   | zone morte, faute de frappe qui crée une globale, `var` dans une boucle, `let` qui masque la globale, `"use strict"`                                             |
+| Ex27     | Panier                      | fonctions imbriquées sans paramètre, `const` global, `"use strict"`, `switch`, objet renvoyé et déstructuré                                                      |
 
 ## Points clés retenus
 
@@ -156,6 +159,21 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - **Constructeur** : fonction avec une majuscule, appelée avec `new` (`new Etudiant("Ayoub", "CHAYB", 16)`). `new` crée un objet vide, exécute le constructeur avec `this` = cet objet, puis le renvoie. Sans `new` : `this` = `window` (on pollue l'espace global et la fonction renvoie `undefined`), ou `TypeError` en mode strict. Une fléchée ne peut pas être un constructeur.
 - Ajouter une propriété à **un seul** objet : `e1.age = 20`. À **tous** les objets du modèle : `Etudiant.prototype.filiere = "IRISI"`. `Etudiant.age = 20` ne touche aucun objet. `for...in` voit aussi les propriétés ajoutées au prototype, pas `Object.keys`.
 - `class` est l'écriture moderne du constructeur : `constructor(...)` + méthodes partagées par tous les objets. Une classe appelée sans `new` donne une `TypeError`.
+
+### Résumé partie 2, chapitre 4 : la portée
+
+- Trois portées : **globale** (tout le script), **de fonction** (variables et paramètres, visibles seulement dans la fonction) et **de bloc** (les `{ }` d'un `if` ou d'un `for`, pour `let` et `const` seulement). Les variables locales sont recréées à chaque appel et disparaissent à la fin.
+- Pour trouver un nom, JavaScript cherche dans la portée courante puis remonte vers l'extérieur, selon l'endroit où la fonction est **écrite** (pas celui d'où on l'appelle). Une variable locale de même nom **masque** celle de l'extérieur sans la modifier. Une fonction lit la variable **au moment de l'appel**, pas au moment où elle est écrite.
+- Affecter une variable jamais déclarée (`compteru = compteur + 1`, faute de frappe) crée une **globale** en silence : c'est le piège classique. À l'inverse, `let compteur = 0` écrit dans une fonction crée une **nouvelle** variable locale : le "reset" ne remet pas à zéro la globale.
+- `var` ignore les blocs (mais pas les fonctions), `let` et `const` restent dans leur bloc. Boucle + `setTimeout` : `for (var i ...)` partage **un seul** `i`, qui vaut `n + 1` quand les callbacks s'exécutent (`4, 4, 4`) ; `for (let i ...)` crée un `i` par tour (`1, 2, 3`).
+- Hoisting : `var` est remonté et vaut `undefined` avant sa ligne. `let` et `const` sont en **zone morte** : `ReferenceError` si on les lit avant leur déclaration (c'est le moment de l'exécution qui compte, pas la place dans le fichier). Une déclaration `function` est remontée entièrement ; `var f = function () {}` donne une `TypeError` si on l'appelle avant, un `const` fléché une `ReferenceError`.
+- Une fonction écrite plus haut peut lire un `const` déclaré plus bas, à condition d'être **appelée après** son initialisation (`calculerTva` lit `remise`).
+- Fonctions imbriquées : une fonction interne lit directement les variables et paramètres de la fonction qui la contient, sans les recevoir en paramètre (`calculerRemise()` voit `sousTotal` et `code`).
+- Mode strict : `"use strict";` doit être la **première instruction** (sinon il est ignoré). Il transforme les variables non déclarées en `ReferenceError`, interdit les paramètres en double, `delete x` et les mots réservés (`public`), et donne `this = undefined` dans une fonction appelée seule. Classes et modules sont stricts automatiquement. Une faute de frappe devient une erreur visible au lieu d'un bug silencieux.
+- Par défaut `let`, `const` quand la valeur ne change pas, éviter `var`. `const` interdit de **réaffecter** : `for (const i = 0; i < 3; i++)` affiche `0` puis lève une `TypeError` au premier `i++`.
+- Chasser un bug : lire l'erreur de la console (elle donne la ligne), corriger par le **plus petit changement**, et noter en commentaire ce qui n'allait pas et pourquoi la correction marche.
+- Un timer lancé ne s'arrête pas tout seul : pour relancer proprement, garder les identifiants dans un tableau et appeler `clearTimeout` sur chacun avant la nouvelle série.
+- Les montants sont arrondis **à l'affichage** (`toFixed(2)`), pas dans les calculs. `Math.round(TVA * 100)` évite d'afficher `20.000000000000004`.
 
 ## Lancer un exercice
 

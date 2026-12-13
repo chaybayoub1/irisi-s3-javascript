@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    line-height: 1.5;
+}
+
+/* Corps de la borne */
+.borne {
+    background-color: #1e293b;
+    width: 100%;
+    max-width: 380px;
+    padding: 1.75rem 1.5rem 2rem;
+    border-radius: 18px;
+    border-bottom: 8px solid #0f172a;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f8fafc;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Le ticket papier qui sort de la borne */
+.ticket {
+    background-color: #fffef7;
+    padding: 1.5rem 1rem 1.75rem;
+    text-align: center;
+    border-radius: 4px;
+    border-top: 6px solid #cbd5e1;
+    border-bottom: 3px dashed #cbd5e1; /* bord de découpe du ticket */
+    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.ticket-titre {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+/* Gros numéro */
+#numero {
+    font-family: "Consolas", "Courier New", ui-monospace, monospace;
+    font-size: clamp(4rem, 22vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0f172a;
+    min-height: 1.1em;
+}
+
+#rappels {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 2px dashed #cbd5e1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+button {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 10px;
+    border-bottom: 4px solid #1e40af;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+#btn-rappels {
+    background-color: #d97706;
+    border-bottom-color: #92400e;
+}
+
+#btn-rappels:hover {
+    background-color: #b45309;
+}
+
+#btn-reset {
+    background-color: #475569;
+    border-bottom-color: #1e293b;
+}
+
+#btn-reset:hover {
+    background-color: #334155;
+}

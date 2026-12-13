@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparateur let / var</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Comparateur <span class="mot">let</span> / <span class="mot">var</span></h1>
+
+        <div class="input-group">
+            <label for="nombre">Nombre</label>
+            <input type="number" id="nombre" placeholder="Exemple : 3">
+        </div>
+
+        <button type="button" id="btn-lancer">Lancer</button>
+
+        <p id="erreur"></p>
+
+        <div class="resultats">
+            <div class="bloc">
+                <h2>Avec <span class="mot">let</span></h2>
+                <p id="resultat-let"></p>
+            </div>
+
+            <div class="bloc">
+                <h2>Avec <span class="mot">var</span></h2>
+                <p id="resultat-var"></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
