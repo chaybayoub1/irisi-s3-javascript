@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche étudiant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Fiche étudiant</h1>
+
+        <div class="input-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Exemple : Sara">
+        </div>
+
+        <div class="input-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" placeholder="Exemple : Alaoui">
+        </div>
+
+        <div class="input-group">
+            <label for="note">Note</label>
+            <input type="number" id="note" step="any" placeholder="Exemple : 15.5">
+        </div>
+
+        <button type="button" id="btn-enregistrer">Enregistrer</button>
+
+        <p id="erreur"></p>
+
+        <ul id="fiche"></ul>
+
+        <pre id="json"></pre>
+
+        <section class="suppression">
+            <h2>Supprimer une propriété</h2>
+
+            <div class="input-group">
+                <label for="cle">Nom de la propriété</label>
+                <input type="text" id="cle" placeholder="ex : note">
+            </div>
+
+            <button type="button" id="btn-supprimer">Supprimer</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

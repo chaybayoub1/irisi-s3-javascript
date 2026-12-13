@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compte bancaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Compte bancaire</h1>
+
+        <p id="resume"></p>
+
+        <div class="input-group">
+            <label for="montant">Montant</label>
+            <input type="number" id="montant" step="any" placeholder="Exemple : 100">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-deposer">Déposer</button>
+            <button type="button" id="btn-retirer">Retirer</button>
+            <button type="button" id="btn-actualiser">Actualiser</button>
+        </div>
+
+        <p id="erreur"></p>
+
+        <section class="historique">
+            <h2>Historique</h2>
+            <ul id="historique"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

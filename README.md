@@ -8,34 +8,37 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex21/    index.html + style.css + script.js
+    └── Ex1/ ... Ex24/    index.html + style.css + script.js
 ```
 
 ## Exercices
 
-| Exercice | Sujet                       | Notions                                                                                                                                               |
-| -------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                                                                                     |
-| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                                                                                  |
-| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                                                                                  |
-| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                                                                                  |
-| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                                                                                           |
-| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites)                                                              |
-| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                                                                                        |
-| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur                                                                            |
-| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                                                                                    |
-| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire                                                                         |
-| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                                                                             |
-| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)                                                                 |
-| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse                                                                     |
-| Ex14     | Facture avec TVA            | `Number()`, `Number.isNaN`, `Number.isInteger`, `toFixed(2)`, validation en cascade (vide, non numérique, hors limites)                               |
-| Ex15     | Convertisseur de bases      | `toString(2 / 8 / 16)`, `parseInt(texte, 2)`, opérateurs bit à bit `&` et `>>` (parité, bits à 1)                                                     |
-| Ex16     | Factorielle                 | `Number` vs `BigInt` (`1n`, `BigInt(i)`), `Number.isSafeInteger`, limites de précision                                                                |
-| Ex17     | Calcul de la moyenne        | fonctions : paramètre rest `...notes`, `return` anticipés (mention), fonctions sans accès au DOM                                                      |
-| Ex18     | Opérations sur un nombre    | déclaration / expression / fléchée, callbacks, wrapper `() => traiter(...)`, nom de fonction (`name`)                                                 |
-| Ex19     | Calcul du total             | paramètres par défaut, `undefined` pour les déclencher, `return` d'un objet, destructuration                                                          |
-| Ex20     | Minuteur                    | `setInterval` / `clearInterval`, identifiant gardé hors de la fonction, démarrer / pause / réinitialiser sans doubler le minuteur, `padStart` (MM:SS) |
-| Ex21     | Notification temporaire     | `setTimeout` + `setInterval` ensemble, annuler les anciens timers avant d'en relancer (`clearTimeout` + `clearInterval`)                              |
+| Exercice | Sujet                       | Notions                                                                                                                                                          |
+| -------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ex1      | Modifier une page           | `getElementById`, `innerHTML`, `style`, `display`                                                                                                                |
+| Ex2      | Test JS Output              | `innerHTML` vs `innerText`, `console.log`, `alert`, `document.write`                                                                                             |
+| Ex3      | Carte produit               | syntaxe, `const` / `let`, calcul d'un total, erreur de réaffectation                                                                                             |
+| Ex4      | Comparateur de notes        | opérateurs arithmétiques et de comparaison, ternaire                                                                                                             |
+| Ex5      | Fiche étudiant              | `??`, `\|\|`, `?.` (valeurs par défaut, objet sans adresse)                                                                                                      |
+| Ex6      | Mention de l'étudiant       | `if / else if / else`, ternaire, validation d'une saisie (champ vide, note hors limites)                                                                         |
+| Ex7      | Horaires de la bibliothèque | `switch` (cases groupés), `&&` / `\|\|`, validation de l'heure                                                                                                   |
+| Ex8      | Table de multiplication     | boucle `for`, construction de HTML avec des template strings, accumulateur                                                                                       |
+| Ex9      | Analyse de notes            | `for...of`, `continue`, `break`, `typeof`, `0` est une note valide                                                                                               |
+| Ex10     | Doubler un capital          | boucle `while`, valider avant de boucler (éviter la boucle infinie), ternaire                                                                                    |
+| Ex11     | Formatage de nom            | `trim`, `split`, `slice`, `toUpperCase` / `toLowerCase`, template strings                                                                                        |
+| Ex12     | Force du mot de passe       | `for...of` sur une chaîne, `includes`, ternaire, pas de `trim` (les espaces comptent)                                                                            |
+| Ex13     | Analyse de texte            | `split`, `indexOf(texte, début)` dans un `while`, recherche insensible à la casse                                                                                |
+| Ex14     | Facture avec TVA            | `Number()`, `Number.isNaN`, `Number.isInteger`, `toFixed(2)`, validation en cascade (vide, non numérique, hors limites)                                          |
+| Ex15     | Convertisseur de bases      | `toString(2 / 8 / 16)`, `parseInt(texte, 2)`, opérateurs bit à bit `&` et `>>` (parité, bits à 1)                                                                |
+| Ex16     | Factorielle                 | `Number` vs `BigInt` (`1n`, `BigInt(i)`), `Number.isSafeInteger`, limites de précision                                                                           |
+| Ex17     | Calcul de la moyenne        | fonctions : paramètre rest `...notes`, `return` anticipés (mention), fonctions sans accès au DOM                                                                 |
+| Ex18     | Opérations sur un nombre    | déclaration / expression / fléchée, callbacks, wrapper `() => traiter(...)`, nom de fonction (`name`)                                                            |
+| Ex19     | Calcul du total             | paramètres par défaut, `undefined` pour les déclencher, `return` d'un objet, destructuration                                                                     |
+| Ex20     | Minuteur                    | `setInterval` / `clearInterval`, identifiant gardé hors de la fonction, démarrer / pause / réinitialiser sans doubler le minuteur, `padStart` (MM:SS)            |
+| Ex21     | Notification temporaire     | `setTimeout` + `setInterval` ensemble, annuler les anciens timers avant d'en relancer (`clearTimeout` + `clearInterval`)                                         |
+| Ex22     | Fiche étudiant              | objet `const` modifié de l'intérieur, crochets avec une clé dans une variable (`delete etudiant[cle]`), `Object.hasOwn` (pas `in`), `for...in`, `JSON.stringify` |
+| Ex23     | Compte bancaire             | méthodes et `this`, solde gardé dans l'objet, `bind` pour passer une méthode à `addEventListener`                                                                |
+| Ex24     | Registre d'étudiants        | fonction constructeur et `new`, méthodes sur `prototype` (partagées), statistiques avec une boucle `for`                                                         |
 
 ## Points clés retenus
 
@@ -53,6 +56,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 
 - `textContent` et `innerText` affichent du **texte brut** ; `innerHTML` et `document.write()` **interprètent le HTML**.
 - Pour afficher un texte saisi par l'utilisateur, utiliser `textContent` (jamais `innerHTML`) : sinon risque d'injection de code (XSS).
+- Même pour une liste : construire des `<li>` avec `innerHTML` et un prénom ou un nom saisi laisse passer du HTML (`<img src=x onerror=...>`). La bonne façon passe par `createElement` + `textContent` (à voir avec le DOM). Sans texte saisi (des nombres calculés), `innerHTML` ne pose pas de problème.
 - Un script externe se charge avec `<script src="script.js" defer></script>`.
 
 ### Partie 4 : syntaxe, variables et types
@@ -131,6 +135,27 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Compte à rebours : `temps--` puis arrêter avec `if (temps <= 0)` (plus sûr que `=== 0`).
 - Un seul minuteur à la fois : garder l'identifiant dans une variable (`null` quand il est arrêté) et refuser de démarrer si `minuteur !== null`.
 - `setInterval` attend un premier intervalle avant le 1er tour : pour afficher tout de suite (horloge), appeler la fonction une fois, puis lancer le timer.
+
+### Résumé partie 2, chapitre 3 : les objets
+
+- Un objet regroupe des paires `clé: valeur` (les **propriétés**) entre `{ }`. Une valeur peut être un nombre, un tableau, un autre objet ou une fonction. Avec `const`, la variable désigne toujours **le même objet**, mais on peut modifier, ajouter ou supprimer ses propriétés (`obj = {}` donnerait une `TypeError`).
+- Lire une propriété : `obj.cle` (nom fixe) ou `obj["cle"]`. Les **crochets sont obligatoires** avec une clé dans une variable (`obj[cle]`) ou une clé avec espace ou tiret (`obj["date-naissance"]`). `obj.cle` cherche une propriété nommée littéralement « cle ».
+- Une propriété qui n'existe pas donne `undefined` (pas d'erreur), mais lire une propriété **de** `undefined` (`obj.telephone.indicatif`) donne une `TypeError`.
+- Modifier / ajouter : `obj.age = 21`. Supprimer : `delete obj.age`. Tester : `"age" in obj` (compte aussi les propriétés héritées : `"toString" in obj` est `true`) ou `Object.hasOwn(obj, "age")` (propriétés propres seulement).
+- Raccourci `{ prenom, age }` pour `{ prenom: prenom, age: age }`. Déstructuration : `const { nom, filiere } = obj` (une propriété absente donne `undefined`).
+- Une **méthode** est une propriété dont la valeur est une fonction. On l'appelle **avec** `()` : `compte.deposer(500)`. `compte.retirer` sans parenthèses ne l'exécute pas, c'est juste la fonction.
+- `this` dépend de **la façon dont la fonction est appelée**, pas de l'endroit où elle est écrite. Dans `objet.methode()`, `this` est ce qui se trouve **avant le point**. Fonction appelée seule : `window` (ou `undefined` en mode strict). Gestionnaire d'événement (`function`) : l'élément cliqué. `call()` / `bind()` imposent le `this`.
+- Une **fléchée** n'a pas son propre `this` : elle prend celui du code qui l'entoure. À **éviter comme méthode** d'un objet (`this.prenom` donne `undefined`), mais pratique **dans** une méthode, pour un callback (`this.membres.map(m => ... this.nom)`). Un `function` classique dans ce callback perd le `this`.
+- Une méthode **détachée** perd son objet : `const f = compte.deposer; f(100)` n'a plus de `this` correct (hors mode strict, elle écrit dans l'objet global et donne `NaN` ; en mode strict, `TypeError`). Même problème en passant `obj.methode` comme callback : utiliser `obj.methode.bind(obj)`.
+- Afficher un objet : `"Voiture : " + voiture` donne `[object Object]`. Afficher propriété par propriété, boucler avec `for...in` ou `Object.entries()`, ou convertir avec `JSON.stringify(obj)` (ignore les méthodes et les `undefined`). `JSON.parse` fait l'inverse, mais le texte doit être du JSON strict (clés entre guillemets doubles). `localStorage` ne stocke que du texte, d'où `stringify` / `parse`.
+- Clé tapée par l'utilisateur : la tester avec `Object.hasOwn(obj, cle)` (et non `in`, sinon `"toString"` passe), puis `delete obj[cle]` avec les crochets.
+- Garder l'état **dans l'objet** (`this.solde`, `this.historique`) et faire relire l'affichage depuis l'objet, plutôt que d'avoir une variable `solde` à côté.
+- Un affichage doit suivre l'ordre demandé : une liste d'historique va de l'opération la plus **ancienne** à la plus récente (boucle `for` de `0` à `length - 1`).
+- Un état "vide" doit s'afficher pareil au chargement et après un "Vider" : réutiliser la même fonction `afficher()` au lieu de remettre les textes à la main.
+- Un objet est une **référence** : après `const b = a`, modifier `b` modifie aussi `a` (même objet), et `{} === {}` est `false` (deux objets différents).
+- **Constructeur** : fonction avec une majuscule, appelée avec `new` (`new Etudiant("Ayoub", "CHAYB", 16)`). `new` crée un objet vide, exécute le constructeur avec `this` = cet objet, puis le renvoie. Sans `new` : `this` = `window` (on pollue l'espace global et la fonction renvoie `undefined`), ou `TypeError` en mode strict. Une fléchée ne peut pas être un constructeur.
+- Ajouter une propriété à **un seul** objet : `e1.age = 20`. À **tous** les objets du modèle : `Etudiant.prototype.filiere = "IRISI"`. `Etudiant.age = 20` ne touche aucun objet. `for...in` voit aussi les propriétés ajoutées au prototype, pas `Object.keys`.
+- `class` est l'écriture moderne du constructeur : `constructor(...)` + méthodes partagées par tous les objets. Une classe appelée sans `new` donne une `TypeError`.
 
 ## Lancer un exercice
 
