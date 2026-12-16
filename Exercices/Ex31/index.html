@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes de la classe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Notes de la classe</h1>
+
+        <div class="input-group">
+            <label for="note">Note</label>
+            <input type="number" id="note" step="any" placeholder="Exemple : 15.5">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-ajouter">Ajouter</button>
+            <button type="button" id="btn-retirer">Retirer la dernière</button>
+            <button type="button" id="btn-vider">Vider</button>
+        </div>
+
+        <p id="erreur"></p>
+
+        <ul id="liste"></ul>
+
+        <section class="stats" aria-live="polite">
+            <p id="nb"></p>
+            <p id="moyenne"></p>
+            <p id="meilleure"></p>
+            <p id="plus-basse"></p>
+            <p id="admis"></p>
+            <p id="triees"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

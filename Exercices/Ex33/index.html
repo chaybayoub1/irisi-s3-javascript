@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyseur de texte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Analyseur de texte</h1>
+
+        <div class="input-group">
+            <label for="texte">Texte</label>
+            <input type="text" id="texte" placeholder="Entrez une phrase ou un texte">
+        </div>
+
+        <button type="button" id="btn-analyser">Analyser</button>
+
+        <p id="erreur"></p>
+
+        <section class="results" aria-live="polite">
+            <p id="nb-mots"></p>
+            <p id="uniques"></p>
+            <p id="plus-long"></p>
+            <p id="frequent"></p>
+            <p id="inverse"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

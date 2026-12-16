@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex30/    index.html + style.css + script.js
+    └── Ex1/ ... Ex33/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -45,6 +45,9 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex28     | Écart entre deux dates      | `new Date("AAAA-MM-JJ")` (minuit UTC), différence en millisecondes, `Math.round`, `getUTC*`, pluriel, tableaux `jours` et `mois`                                 |
 | Ex29     | Ajouter une durée           | fonction `ajouter` qui renvoie une **nouvelle** date, `setUTCDate` / `setUTCMonth`, fin de mois ramenée au dernier jour, `toLocaleDateString`                    |
 | Ex30     | Fiche d'un mois             | jour 0 = dernier jour du mois précédent (`Date.UTC(annee, m, 0)`), année bissextile sans `%`, `getUTCDay`, samedis et dimanches comptés                          |
+| Ex31     | Notes de la classe          | `push`, `pop`, `length = 0` pour vider un `const`, `map`, `filter`, `reduce`, `Math.max(...notes)`, tri numérique sur une copie (`toSorted`)                     |
+| Ex32     | Annuaire d'étudiants        | tableau d'objets, `some`, `findIndex` + `splice`, `sort` par note puis par nom (`localeCompare`), affichage avec `replaceChildren`                               |
+| Ex33     | Analyseur de texte          | `split`, `filter`, `indexOf` pour les doublons, `reduce` (plus long, plus fréquent), `sort` + `localeCompare`, copie `[...mots].reverse()`                       |
 
 ## Points clés retenus
 
@@ -190,6 +193,21 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Piège de la fin de mois : 31 janvier + 1 mois déborde sur mars. Solution : mémoriser le jour, passer au jour `1`, changer le mois, puis remettre `Math.min(jour, dernierJourDuMois)`. Ajouter des années revient à ajouter `n * 12` mois.
 - Affichage : soit des tableaux `jours` et `mois` écrits à la main (Ex28, Ex30), soit `toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })` (Ex29). Sans `timeZone: "UTC"`, la date peut afficher la veille.
 - Une date saisie dans un `<input type="date">` est une chaîne vide quand rien n'est choisi : tester `=== ""` avant de créer la `Date`, sinon on obtient `Invalid Date`.
+
+### Résumé partie 2, chapitre 6 : les tableaux
+
+- Un tableau est indexé à partir de **0** : `length` vaut le dernier indice + 1, `t.at(-1)` donne le dernier élément (`t[-1]` donne `undefined`). Écrire `t[10] = "x"` loin de la fin agrandit `length` et laisse des **trous** (cases vides qui valent `undefined`).
+- Pas de tableau associatif : `t["nom"] = "x"` ajoute une **propriété** à l'objet, mais `length` ne change pas. `new Array(3)` crée 3 cases vides, alors que `[3]` est un tableau qui contient le nombre 3.
+- Méthodes qui **modifient** le tableau : `push`, `pop`, `unshift`, `shift`, `splice`, `sort`, `reverse`. Méthodes qui renvoient du **nouveau** sans toucher l'original : `slice`, `concat`, `map`, `filter`, `join`, `toSorted`, `toReversed`, `toSpliced`. `push` et `unshift` renvoient la nouvelle longueur, `pop` et `shift` renvoient l'élément retiré.
+- `const b = a` ne copie rien : `a` et `b` désignent le **même** tableau (alias). Pour une vraie copie : `[...a]` ou `a.slice()`. C'est ce qui permet de trier ou d'inverser sans abîmer les données (`[...mots].reverse()`, `notes.toSorted(...)`).
+- Un tableau `const` ne peut pas être **réaffecté**, mais son contenu reste modifiable (`push`, `t[0] = 9`, `t.length = 0`). Pour le vider : `notes.length = 0` (Ex31).
+- Rechercher : `indexOf` et `findIndex` renvoient `-1` si rien n'est trouvé, `find` renvoie `undefined`, `includes` répond `true` ou `false` (et trouve `NaN`, pas `indexOf`), `some` et `every` répondent par un booléen. `findIndex` + `splice(index, 1)` supprime un objet (Ex32), `some` détecte un doublon.
+- `sort()` sans argument compare des **textes** : `[1, 100, 25, 5].sort()` donne `1, 100, 25, 5`. Pour les nombres : `(a, b) => a - b` (décroissant : `b - a`). Pour du texte accentué : `a.localeCompare(b, "fr")` (`école` avant `zoo`). `sort` modifie le tableau et il est stable : deux éléments à égalité gardent leur ordre.
+- `forEach` renvoie `undefined`, `map` renvoie un tableau de même taille (avec des accolades, il faut écrire `return`), `filter` garde les éléments dont le callback est vrai. `reduce` a besoin d'une **valeur initiale** : sur un tableau vide, sans elle, c'est une `TypeError`.
+- `Math.max(...t)` étale le tableau en arguments. Sur un tableau vide, `Math.max()` donne `-Infinity` : gérer ce cas à part (affichage `-` dans Ex31).
+- Pour trouver le plus grand ou le plus fréquent avec `reduce`, comparer avec `>` **strict** : en cas d'égalité, on garde le premier rencontré (Ex33). Pour supprimer les doublons : `mots.filter((mot, i) => mots.indexOf(mot) === i)` garde la première apparition de chaque mot.
+- `texte.split(" ")` donne des mots vides quand il y a plusieurs espaces ; après `trim()`, `split(/\s+/)` coupe sur n'importe quelle suite d'espaces.
+- Afficher une liste : `tableau.map(...).join("")` dans `innerHTML`, ou créer des `<li>` avec `textContent` puis `replaceChildren(...lignes)` : le texte saisi est alors affiché tel quel, sans être lu comme du HTML (Ex32).
 
 ## Lancer un exercice
 
