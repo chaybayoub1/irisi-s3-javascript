@@ -101,12 +101,10 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* La zone d'erreur reste cachée tant qu'elle est vide */
 #erreur:empty {
     display: none;
 }
 
-/* Ticket de caisse */
 .ticket {
     padding: 1rem 1.1rem;
     background-color: #fffef7;
@@ -122,17 +120,14 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* Les lignes vides n'occupent pas de place */
 .ticket p:empty {
     display: none;
 }
 
-/* Le ticket entier est caché tant que toutes ses lignes sont vides */
 .ticket:not(:has(p:not(:empty))) {
     display: none;
 }
 
-/* Ligne de séparation avant le total */
 #total {
     margin-top: 0.4rem;
     padding-top: 0.6rem;

@@ -16,7 +16,6 @@ body {
     line-height: 1.5;
 }
 
-/* Corps de la borne */
 .borne {
     background-color: #1e293b;
     width: 100%;
@@ -39,14 +38,13 @@ h1 {
     text-transform: uppercase;
 }
 
-/* Le ticket papier qui sort de la borne */
 .ticket {
     background-color: #fffef7;
     padding: 1.5rem 1rem 1.75rem;
     text-align: center;
     border-radius: 4px;
     border-top: 6px solid #cbd5e1;
-    border-bottom: 3px dashed #cbd5e1; /* bord de découpe du ticket */
+    border-bottom: 3px dashed #cbd5e1;
     box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 
@@ -59,7 +57,6 @@ h1 {
     margin-bottom: 0.25rem;
 }
 
-/* Gros numéro */
 #numero {
     font-family: "Consolas", "Courier New", ui-monospace, monospace;
     font-size: clamp(4rem, 22vw, 6rem);

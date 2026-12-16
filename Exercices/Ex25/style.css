@@ -113,7 +113,6 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* La zone d'erreur reste cachée tant qu'elle est vide */
 #erreur:empty {
     display: none;
 }

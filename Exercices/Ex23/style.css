@@ -43,7 +43,6 @@ h2 {
     color: #0f172a;
 }
 
-/* Résumé du compte, mis en valeur */
 #resume {
     padding: 1.25rem 1rem;
     background-color: #0f172a;
@@ -144,7 +143,6 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* La zone d'erreur reste cachée tant qu'elle est vide */
 #erreur:empty {
     display: none;
 }

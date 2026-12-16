@@ -113,7 +113,6 @@ button:focus-visible {
     color: #b91c1c;
 }
 
-/* La zone d'erreur reste cachée tant qu'elle est vide */
 #erreur:empty {
     display: none;
 }

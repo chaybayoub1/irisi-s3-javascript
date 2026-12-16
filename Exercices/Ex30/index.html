@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche d'un mois</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Fiche d'un mois</h1>
+
+        <div class="champs">
+            <div class="input-group">
+                <label for="annee">Année</label>
+                <input type="number" id="annee" placeholder="Exemple : 2024">
+            </div>
+
+            <div class="input-group">
+                <label for="mois">Mois</label>
+                <select id="mois">
+                    <option value="1">janvier</option>
+                    <option value="2">février</option>
+                    <option value="3">mars</option>
+                    <option value="4">avril</option>
+                    <option value="5">mai</option>
+                    <option value="6">juin</option>
+                    <option value="7">juillet</option>
+                    <option value="8">août</option>
+                    <option value="9">septembre</option>
+                    <option value="10">octobre</option>
+                    <option value="11">novembre</option>
+                    <option value="12">décembre</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" id="btn-afficher">Afficher</button>
+
+        <p id="erreur"></p>
+
+        <section class="fiche" aria-live="polite">
+            <p id="titre"></p>
+            <p id="nb-jours"></p>
+            <p id="bissextile"></p>
+            <p id="premier-jour"></p>
+            <p id="weekends"></p>
+            <ul id="liste"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

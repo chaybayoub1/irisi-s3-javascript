@@ -133,13 +133,11 @@ button:focus-visible {
     color: #b91c1c;
 }
 
-/* Les zones vides (erreur, état) restent cachées */
 #erreur:empty,
 #etat:empty {
     display: none;
 }
 
-/* Affichage de type minuteur */
 #affichage {
     padding: 1.25rem 0.75rem;
     background-color: #0f172a;

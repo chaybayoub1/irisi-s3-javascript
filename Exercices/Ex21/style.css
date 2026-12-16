@@ -125,14 +125,12 @@ button:focus-visible {
     color: #b91c1c;
 }
 
-/* Les zones vides restent cachées */
 #erreur:empty,
 #notification:empty,
 #info:empty {
     display: none;
 }
 
-/* Petite bannière de notification */
 #notification {
     padding: 0.6rem 0.9rem;
     background-color: #eff6ff;

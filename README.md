@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex27/    index.html + style.css + script.js
+    └── Ex1/ ... Ex30/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -42,6 +42,9 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex25     | Comparateur let / var       | `for (let ...)` contre `for (var ...)` avec `setTimeout` (1, 2, 3 contre n + 1 répété), annuler les anciens timers                                               |
 | Ex26     | Chasse aux bugs de portée   | zone morte, faute de frappe qui crée une globale, `var` dans une boucle, `let` qui masque la globale, `"use strict"`                                             |
 | Ex27     | Panier                      | fonctions imbriquées sans paramètre, `const` global, `"use strict"`, `switch`, objet renvoyé et déstructuré                                                      |
+| Ex28     | Écart entre deux dates      | `new Date("AAAA-MM-JJ")` (minuit UTC), différence en millisecondes, `Math.round`, `getUTC*`, pluriel, tableaux `jours` et `mois`                                 |
+| Ex29     | Ajouter une durée           | fonction `ajouter` qui renvoie une **nouvelle** date, `setUTCDate` / `setUTCMonth`, fin de mois ramenée au dernier jour, `toLocaleDateString`                    |
+| Ex30     | Fiche d'un mois             | jour 0 = dernier jour du mois précédent (`Date.UTC(annee, m, 0)`), année bissextile sans `%`, `getUTCDay`, samedis et dimanches comptés                          |
 
 ## Points clés retenus
 
@@ -174,6 +177,19 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Chasser un bug : lire l'erreur de la console (elle donne la ligne), corriger par le **plus petit changement**, et noter en commentaire ce qui n'allait pas et pourquoi la correction marche.
 - Un timer lancé ne s'arrête pas tout seul : pour relancer proprement, garder les identifiants dans un tableau et appeler `clearTimeout` sur chacun avant la nouvelle série.
 - Les montants sont arrondis **à l'affichage** (`toFixed(2)`), pas dans les calculs. `Math.round(TVA * 100)` évite d'afficher `20.000000000000004`.
+
+### Résumé partie 2, chapitre 5 : les dates
+
+- Un objet `Date` compte des **millisecondes** depuis le 1er janvier 1970 UTC. Les mois vont de **0 à 11** (`0` = janvier), `getDate()` donne le jour du mois (1 à 31) et `getDay()` le jour de la semaine (`0` = dimanche, d'où un tableau `jours` qui commence par `"dimanche"`).
+- `new Date("2026-12-08")` (date seule, format ISO) est lue à **minuit UTC** ; avec une heure (`"2026-12-08T00:00"`) elle est lue à l'heure **locale**. Pour une date qui vient d'un `<input type="date">`, on lit donc avec les méthodes `getUTC*` (`getUTCDate`, `getUTCMonth`, `getUTCDay`...) pour ne pas dépendre du fuseau de l'ordinateur.
+- Soustraire deux dates donne un nombre de **millisecondes** : `(fin - debut) / MS_PAR_JOUR` avec `MS_PAR_JOUR = 24 * 60 * 60 * 1000`, puis `Math.round` pour éviter les écarts d'un jour dus à l'heure d'été. `Math.abs` donne l'écart, le signe donne le sens (fin avant ou après le début).
+- Pluriel : `n > 1 ? "s" : ""`, donc `0 jour` et `1 jour` restent au singulier.
+- Les méthodes `set*` **modifient la date en place**. Pour garder l'originale, copier d'abord avec `new Date(date)` : la fonction `ajouter` renvoie une nouvelle date et ne touche pas celle reçue.
+- `Date` **corrige les dépassements** : `setUTCDate(getUTCDate() + 45)` passe au mois suivant tout seul, et le jour `0` d'un mois est le **dernier jour du mois précédent**. `new Date(Date.UTC(annee, m, 0)).getUTCDate()` donne donc le nombre de jours du mois `m` (de 1 à 12), sans tableau de longueurs.
+- Année bissextile sans `%` : février compte 29 jours, donc `nombreDeJours(annee, 2) === 29`.
+- Piège de la fin de mois : 31 janvier + 1 mois déborde sur mars. Solution : mémoriser le jour, passer au jour `1`, changer le mois, puis remettre `Math.min(jour, dernierJourDuMois)`. Ajouter des années revient à ajouter `n * 12` mois.
+- Affichage : soit des tableaux `jours` et `mois` écrits à la main (Ex28, Ex30), soit `toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })` (Ex29). Sans `timeZone: "UTC"`, la date peut afficher la veille.
+- Une date saisie dans un `<input type="date">` est une chaîne vide quand rien n'est choisi : tester `=== ""` avant de créer la `Date`, sinon on obtient `Invalid Date`.
 
 ## Lancer un exercice
 

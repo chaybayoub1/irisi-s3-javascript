@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écart entre deux dates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Écart entre deux dates</h1>
+
+        <div class="dates">
+            <div class="input-group">
+                <label for="date-debut">Début</label>
+                <input type="date" id="date-debut">
+            </div>
+
+            <div class="input-group">
+                <label for="date-fin">Fin</label>
+                <input type="date" id="date-fin">
+            </div>
+        </div>
+
+        <button type="button" id="btn-calculer">Calculer</button>
+
+        <p id="erreur"></p>
+
+        <section class="resultats" aria-live="polite">
+            <p id="ecart"></p>
+            <p id="sens"></p>
+            <p id="detail-debut"></p>
+            <p id="detail-fin"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

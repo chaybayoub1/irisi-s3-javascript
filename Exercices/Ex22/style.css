@@ -115,7 +115,6 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* Les zones vides restent cachées */
 #erreur:empty,
 #fiche:empty,
 #json:empty {
