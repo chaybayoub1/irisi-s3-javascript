@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mots-clés uniques</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Mots-clés uniques</h1>
+
+        <section class="bloc">
+            <div class="input-group">
+                <label for="mot">Mot-clé</label>
+                <input type="text" id="mot" placeholder="Exemple : javascript">
+            </div>
+            <div class="actions">
+                <button type="button" id="btn-ajouter">Ajouter</button>
+                <button type="button" id="btn-retirer">Retirer</button>
+                <button type="button" id="btn-vider">Vider</button>
+            </div>
+        </section>
+
+        <section class="bloc">
+            <div class="ligne-action">
+                <div class="input-group">
+                    <label for="vrac">Import en vrac</label>
+                    <input type="text" id="vrac" placeholder="js, html, css">
+                </div>
+                <button type="button" id="btn-importer">Importer</button>
+            </div>
+        </section>
+
+        <p id="erreur"></p>
+        <p id="info"></p>
+        <p id="nb"></p>
+
+        <ul id="liste"></ul>
+
+        <p id="alpha"></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

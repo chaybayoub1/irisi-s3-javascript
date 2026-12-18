@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparateur de groupes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Comparateur de groupes</h1>
+
+        <div class="input-group">
+            <label for="liste-a">Groupe A</label>
+            <input type="text" id="liste-a" placeholder="aya, omar, sara">
+        </div>
+
+        <div class="input-group">
+            <label for="liste-b">Groupe B</label>
+            <input type="text" id="liste-b" placeholder="aya, omar, sara">
+        </div>
+
+        <button type="button" id="btn-comparer">Comparer</button>
+
+        <p id="erreur"></p>
+
+        <section class="results" aria-live="polite">
+            <p id="nb-a"></p>
+            <p id="nb-b"></p>
+            <p id="union"></p>
+            <p id="inter"></p>
+            <p id="diff-ab"></p>
+            <p id="diff-ba"></p>
+            <p id="sym"></p>
+            <p id="relation"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex33/    index.html + style.css + script.js
+    └── Ex1/ ... Ex35/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -48,6 +48,8 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex31     | Notes de la classe          | `push`, `pop`, `length = 0` pour vider un `const`, `map`, `filter`, `reduce`, `Math.max(...notes)`, tri numérique sur une copie (`toSorted`)                     |
 | Ex32     | Annuaire d'étudiants        | tableau d'objets, `some`, `findIndex` + `splice`, `sort` par note puis par nom (`localeCompare`), affichage avec `replaceChildren`                               |
 | Ex33     | Analyseur de texte          | `split`, `filter`, `indexOf` pour les doublons, `reduce` (plus long, plus fréquent), `sort` + `localeCompare`, copie `[...mots].reverse()`                       |
+| Ex34     | Mots-clés uniques           | `Set` (`add`, `has`, `delete`, `clear`, `size`), import en vrac (doublons comptés avec `size`), ordre d'insertion, copie triée `[...tags].sort(...)`             |
+| Ex35     | Comparateur de groupes      | groupes en `Set`, `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isDisjointFrom` (ES2025), relation entre deux ensembles           |
 
 ## Points clés retenus
 
@@ -208,6 +210,20 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Pour trouver le plus grand ou le plus fréquent avec `reduce`, comparer avec `>` **strict** : en cas d'égalité, on garde le premier rencontré (Ex33). Pour supprimer les doublons : `mots.filter((mot, i) => mots.indexOf(mot) === i)` garde la première apparition de chaque mot.
 - `texte.split(" ")` donne des mots vides quand il y a plusieurs espaces ; après `trim()`, `split(/\s+/)` coupe sur n'importe quelle suite d'espaces.
 - Afficher une liste : `tableau.map(...).join("")` dans `innerHTML`, ou créer des `<li>` avec `textContent` puis `replaceChildren(...lignes)` : le texte saisi est alors affiché tel quel, sans être lu comme du HTML (Ex32).
+
+### Résumé partie 3, chapitre 1 : les Set
+
+- Un `Set` est une collection de valeurs **uniques**, gardées dans l'**ordre d'insertion**. Il n'a pas d'indice (`set[0]` donne `undefined`) et sa taille se lit avec `size`, pas `length`. `new Set(tableau)` le remplit, et `[...new Set(tableau)]` supprime les doublons d'un tableau.
+- L'égalité est **stricte** : `1` et `"1"` sont deux valeurs. Deux objets identiques en apparence sont aussi deux valeurs (on compare des références). `NaN` est le seul cas particulier : le `Set` le considère égal à lui-même.
+- `add` renvoie le `Set` (on peut enchaîner) et ignore un doublon. `has` répond `true` ou `false`. `delete` renvoie `true` si la valeur existait : `if (!tags.delete(mot))` retire **et** détecte « introuvable » en une seule instruction (Ex34). `clear` vide le `Set` sans le réaffecter, donc compatible avec `const`.
+- Un `Set` n'a pas de `map`, `filter` ni `sort` : on passe par un tableau, par exemple `[...tags].sort(...)`. C'est une **copie**, l'ordre d'insertion du `Set` reste intact. Un mot retiré puis rajouté revient donc **en dernier** dans la liste affichée.
+- `forEach` d'un `Set` reçoit `(valeur, valeur, set)` : il n'y a pas d'indice. `values()` et `keys()` font la même chose, `entries()` donne des paires `[valeur, valeur]`. `for...of` fonctionne (et accepte `break`).
+- Compter les doublons d'un import : comparer `size` **avant** et **après** les `add`. Ce qui n'a pas augmenté est un doublon, y compris ceux qui apparaissent deux fois dans la liste importée (Ex34).
+- Opérations ensemblistes (ES2025) : `A.union(B)`, `A.intersection(B)`, `A.difference(B)`, `A.symmetricDifference(B)` renvoient un **nouveau** `Set`, et `isSubsetOf`, `isSupersetOf`, `isDisjointFrom` un booléen. Les originaux ne changent pas. `difference` n'est **pas symétrique** : `A.difference(B)` et `B.difference(A)` sont deux résultats différents.
+- Ces méthodes demandent un navigateur récent (Chrome et Edge 122+, Firefox 127+, Safari 17+). Sur un navigateur ancien, l'équivalent est `new Set([...A].filter(x => B.has(x)))`.
+- L'ensemble vide est inclus dans **tous** les ensembles. Pour décrire la relation entre A et B (Ex35), l'ordre des tests compte : identiques (`isSubsetOf` dans les deux sens), puis inclus, puis `isDisjointFrom`, et enfin « se chevauchent ».
+- Un `WeakSet` ne contient que des **objets**, qu'il garde de façon « faible » : si plus rien d'autre ne référence l'objet, le ramasse-miettes peut le supprimer. Il n'a que `add`, `has` et `delete` (ni `size`, ni parcours). Il sert à marquer des objets (« déjà traité ») sans les empêcher d'être libérés.
+- Avec plusieurs boutons qui affichent des messages, appeler une fonction `effacerMessages()` au **début** de chaque action : un ancien message d'erreur ou d'information ne reste jamais à l'écran à côté du nouveau résultat (Ex34).
 
 ## Lancer un exercice
 
