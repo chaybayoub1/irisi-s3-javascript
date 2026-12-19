@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirage au sort</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Tirage au sort</h1>
+
+        <section class="bloc">
+            <div class="input-group">
+                <label for="noms">Participants</label>
+                <input type="text" id="noms" placeholder="Exemple : Aya, Omar, Sara">
+            </div>
+
+            <div class="actions">
+                <button type="button" id="btn-gagnant">Tirer un gagnant</button>
+                <button type="button" id="btn-melanger">Mélanger la liste</button>
+            </div>
+        </section>
+
+        <section class="bloc">
+            <div class="bornes">
+                <div class="input-group">
+                    <label for="min">Min</label>
+                    <input type="text" id="min" placeholder="Exemple : 1">
+                </div>
+
+                <div class="input-group">
+                    <label for="max">Max</label>
+                    <input type="text" id="max" placeholder="Exemple : 100">
+                </div>
+            </div>
+
+            <button type="button" id="btn-numero">Tirer un numéro</button>
+        </section>
+
+        <p id="erreur"></p>
+        <p id="gagnant"></p>
+
+        <ol id="ordre"></ol>
+
+        <p id="numero"></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

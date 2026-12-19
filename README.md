@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex39/    index.html + style.css + script.js
+    └── Ex1/ ... Ex41/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -54,6 +54,8 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex37     | Résultats par filière       | `Map.groupBy`, `new Map` des moyennes, parcours `for (const [filiere, liste] of groupes)`, moyenne `toFixed(2)`, meilleur avec `reduce`, `Object.fromEntries`    |
 | Ex38     | Tickets de la clinique      | générateur infini `function*` + `yield`, `next()`, `Map` de générateurs (un par service), `padStart`, file d'attente (`push`, `shift`)                           |
 | Ex39     | Pagination par générateur   | `function*` + `yield` avec `slice`, navigation page par page avec `next()` (`done`), `[...decouper(...)]` pour tout afficher, dernière page plus courte          |
+| Ex40     | Statistiques de notes       | `Math.min(...)`, `Math.max(...)` (spread), `Math.sqrt`, `Math.abs`, `Math.sign`, écart-type, arrondi `Math.round(x * 100) / 100` (nombre, pas `toFixed`)         |
+| Ex41     | Tirage au sort              | `Math.random()`, `entierAleatoire(min, max)` (bornes incluses), `Math.floor`, mélange Fisher-Yates (copie + échange par déstructuration), un tirage par action   |
 
 ## Points clés retenus
 
@@ -252,6 +254,20 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Un **générateur** (`function*` avec `yield`) est le moyen le plus simple de créer un itérateur. L'appeler n'exécute rien : cela renvoie un générateur, et chaque `next()` exécute le code jusqu'au `yield` suivant. `yield x` met en pause et donne `x` (`done: false`) ; `return x` termine (`done: true`). La valeur du `return` n'apparaît **pas** dans `for...of` ni dans `...` : `[...compter()]` donne `[1, 2]`.
 - Un générateur est à la fois itérateur et itérable, à usage unique. Il produit ses valeurs **à la demande** (évaluation paresseuse), donc il peut être **infini** (`while (true) yield id++`) sans bloquer le programme. On en prend N avec `for...of` et `break`, mais jamais `[...infini]` ni `Array.from(infini)`, qui ne se terminent pas.
 - Un générateur simplifie les objets itérables : `*[Symbol.iterator]() { for (let i = this.debut; i <= this.fin; i++) yield i; }` remplace le `next()` avec closure et `done`, et reste réutilisable (nouveau générateur à chaque parcours). Exemple : `function* plage(a, b) { for (let i = a; i <= b; i++) yield i; }` puis `[...plage(1, 5)]`.
+
+### Résumé partie 3, chapitre 4 : l'objet Math
+
+- `Math` est un objet intégré, **pas un constructeur** : on écrit `Math.round(x)`, jamais `new Math()` (`TypeError`). Constantes : `Math.PI`, `Math.E`, `Math.SQRT2` (sans parenthèses).
+- Arrondis : `round` (entier le plus proche, le `.5` va **vers le haut** : `round(4.5) = 5` mais `round(-4.5) = -4`), `ceil` (vers le haut), `floor` (vers le bas), `trunc` (supprime la partie décimale). `floor` et `trunc` ne diffèrent que pour les **négatifs** : `floor(-4.2) = -5`, `trunc(-4.2) = -4`. `sign` renvoie `-1`, `0` ou `1`, et `abs` la valeur absolue (utile pour un écart : `Math.abs(a - b)`).
+- Arrondir à 2 décimales : `Math.round(x * 100) / 100` donne un **nombre**, `x.toFixed(2)` donne une **chaîne** (`"14.50"`, et `"12.35" + 1` vaut `"12.351"`). Pour retrouver un nombre : `Number(x.toFixed(2))` (Ex37). Les flottants peuvent surprendre : `Math.round(1.005 * 100) / 100` donne `1`.
+- `Math.pow(x, y)` équivaut à `x ** y`. `sqrt` est la racine carrée (`NaN` pour un négatif), `cbrt` la racine cubique (négatifs permis). `hypot(a, b)` vaut `√(a² + b²)` et accepte plus de deux valeurs : la distance entre deux points est `Math.hypot(dx, dy)`.
+- `Math.max(...)` et `Math.min(...)` attendent des valeurs séparées : `Math.max(tableau)` renvoie `NaN`, il faut le spread `Math.max(...tableau)`. Sans aucune valeur, `Math.max()` vaut `-Infinity` et `Math.min()` vaut `Infinity` (attention à un tableau vide). Un `NaN` dans la liste contamine le résultat. Pour borner une valeur : `Math.min(max, Math.max(min, n))`.
+- `Math.log` est le logarithme **népérien** (base e), pas la base 10 : voir `log2` et `log10`. `Math.exp(x)` vaut e^x. Les fonctions `sin`, `cos`, `tan` attendent des **radians** : `degrés * Math.PI / 180`. Leurs résultats sont approchés (`Math.sin(Math.PI)` vaut environ `1.2e-16`, pas `0`) : ne pas les comparer avec `===`.
+- `Math.random()` renvoie un décimal dans **[0, 1[** (0 possible, 1 jamais). `Math.floor(Math.random() * n)` donne un entier de 0 à n-1, et `+ 1` de 1 à n (lancer de dé : `* 6 + 1`). Toujours `floor`, jamais `round` : avec `round`, les valeurs extrêmes sortent deux fois moins souvent.
+- Formule à connaître (min **et** max inclus) : `Math.floor(Math.random() * (max - min + 1)) + min`. `max - min + 1` est le nombre de valeurs possibles et `+ min` décale l'intervalle. Sans le `+ 1`, `max` n'est **jamais** tiré.
+- Un élément au hasard : `tableau[Math.floor(Math.random() * tableau.length)]` (toujours `length` ; sur un tableau vide on obtient `undefined`).
+- Mélanger un tableau (Fisher-Yates) : copier avec `[...tableau]`, puis pour `i` de `length - 1` à `1`, tirer `j` entre 0 et `i` (inclus) et échanger `[copie[i], copie[j]] = [copie[j], copie[i]]`. L'original n'est pas modifié et tous les ordres sont équiprobables, ce qui n'est **pas** le cas de `sort(() => Math.random() - 0.5)`.
+- `Math.random()` n'est pas sûr pour la sécurité (mots de passe, jetons) : utiliser `crypto.getRandomValues(new Uint8Array(n))`, qui remplit le tableau typé de valeurs imprévisibles.
 
 ## Lancer un exercice
 

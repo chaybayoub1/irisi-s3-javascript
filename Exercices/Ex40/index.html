@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques de notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Statistiques de notes</h1>
+
+        <div class="input-group">
+            <label for="notes">Notes</label>
+            <input type="text" id="notes" placeholder="Exemple : 12, 15.5, 9, 18">
+        </div>
+
+        <button type="button" id="btn-calculer">Calculer</button>
+
+        <p id="erreur"></p>
+
+        <section class="stats" aria-live="polite">
+            <p id="nb"></p>
+            <p id="min"></p>
+            <p id="max"></p>
+            <p id="etendue"></p>
+            <p id="moyenne"></p>
+            <p id="ecart"></p>
+            <p id="proche"></p>
+            <p id="bilan"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
