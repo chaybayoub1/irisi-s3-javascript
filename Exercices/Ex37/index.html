@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats par filière</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Résultats par filière</h1>
+
+        <div class="champs">
+            <div class="input-group">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" placeholder="Exemple : Sara">
+            </div>
+
+            <div class="input-group">
+                <label for="filiere">Filière</label>
+                <input type="text" id="filiere" placeholder="Exemple : IRISI">
+            </div>
+
+            <div class="input-group">
+                <label for="note">Note</label>
+                <input type="text" id="note" placeholder="Exemple : 15.5">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-ajouter">Ajouter</button>
+            <button type="button" id="btn-reset">Réinitialiser</button>
+        </div>
+
+        <p id="erreur"></p>
+        <p id="info"></p>
+
+        <ul id="groupes"></ul>
+
+        <section class="stats" aria-live="polite">
+            <p id="nb-filieres"></p>
+            <p id="nb-etudiants"></p>
+        </section>
+
+        <pre id="json"></pre>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

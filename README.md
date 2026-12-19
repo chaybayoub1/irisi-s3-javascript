@@ -225,6 +225,18 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Un `WeakSet` ne contient que des **objets**, qu'il garde de façon « faible » : si plus rien d'autre ne référence l'objet, le ramasse-miettes peut le supprimer. Il n'a que `add`, `has` et `delete` (ni `size`, ni parcours). Il sert à marquer des objets (« déjà traité ») sans les empêcher d'être libérés.
 - Avec plusieurs boutons qui affichent des messages, appeler une fonction `effacerMessages()` au **début** de chaque action : un ancien message d'erreur ou d'information ne reste jamais à l'écran à côté du nouveau résultat (Ex34).
 
+### Résumé partie 3, chapitre 2 : les Map
+
+- Une `Map` est une collection de paires `clé → valeur`. Contrairement à un objet, ses clés peuvent être de **n'importe quel type** (nombre, objet, booléen), l'ordre d'insertion est garanti, la taille se lit avec `size` et on la parcourt directement. `new Map([["café", 8], ["thé", 6]])` la crée à partir d'un tableau de paires `[clé, valeur]`.
+- `set(clé, valeur)` ajoute ou remplace et renvoie la `Map` (on peut enchaîner). `get` renvoie `undefined` si la clé est absente, `has` répond `true` ou `false`, `delete` renvoie un booléen, `clear` vide tout. Si une valeur peut être `undefined`, tester avec `has` et non avec `get`.
+- Piège : `map["x"] = 5` crée une **propriété d'objet**, pas une entrée de la `Map` (elle n'apparaît ni dans `size` ni dans le parcours). Toujours passer par `set` et `get`.
+- Parcours : `for (const [cle, valeur] of map)` donne des paires `[clé, valeur]`. Dans `forEach`, la **valeur vient en premier** : `map.forEach((valeur, cle) => ...)`. `keys()`, `values()` et `entries()` renvoient des itérateurs : `[...map.values()]` donne un tableau, sur lequel `map`, `filter` et `reduce` fonctionnent (`Math.max(...map.values())`).
+- Conversions : `Object.fromEntries(map)` donne un objet, `new Map(Object.entries(obj))` donne une `Map`. En passant par un objet, les clés deviennent des **chaînes** (`1` devient `"1"`, donc `get(1)` ne trouve plus rien). `JSON.stringify(map)` renvoie `{}` : convertir d'abord avec `Object.fromEntries`.
+- `Map.groupBy(tableau, fn)` (ES2024) regroupe les éléments selon la clé calculée par `fn` et renvoie une `Map` `clé → tableau d'éléments`. Une clé absente donne `undefined` avec `get`. Les clés peuvent être de tout type, par exemple des booléens.
+- Une clé objet est comparée par **référence** : `notes.get({ nom: "Ayoub" })` ne retrouve pas l'objet stocké avec `notes.set(ayoub, 16)`. Il faut garder l'objet dans une variable.
+- Une `WeakMap` n'accepte que des **objets** comme clés (sinon `TypeError`) et ne les retient pas : quand plus rien ne référence l'objet, la paire disparaît avec lui. Elle n'a que `set`, `get`, `has` et `delete` (ni `size`, ni parcours, ni JSON). Elle sert à associer des données à un objet (élément du DOM, utilisateur, cache) sans provoquer de fuite de mémoire.
+- Choisir : valeurs uniques seules → `Set` ; dictionnaire simple à clés texte ou JSON → objet ; clés de types variés, ordre, `size`, ajouts et suppressions fréquents → `Map` ; données liées à un objet sans fuite mémoire → `WeakMap`.
+
 ## Lancer un exercice
 
 Ouvrir le fichier `index.html` du dossier de l'exercice dans le navigateur

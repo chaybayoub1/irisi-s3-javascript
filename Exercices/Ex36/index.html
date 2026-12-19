@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock de la boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Stock de la boutique</h1>
+
+        <div class="champs">
+            <div class="input-group">
+                <label for="produit">Produit</label>
+                <input type="text" id="produit" placeholder="Exemple : Clavier">
+            </div>
+
+            <div class="input-group">
+                <label for="qte">Quantité</label>
+                <input type="text" id="qte" placeholder="Exemple : 5">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-ajouter">Ajouter</button>
+            <button type="button" id="btn-retirer">Retirer</button>
+            <button type="button" id="btn-supprimer">Supprimer</button>
+            <button type="button" id="btn-vider">Vider</button>
+        </div>
+
+        <p id="erreur"></p>
+        <p id="info"></p>
+
+        <ul id="liste"></ul>
+
+        <section class="stats" aria-live="polite">
+            <p id="nb-refs"></p>
+            <p id="total"></p>
+            <p id="top"></p>
+        </section>
+
+        <pre id="json"></pre>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
