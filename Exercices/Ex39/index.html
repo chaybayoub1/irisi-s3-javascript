@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagination</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Pagination</h1>
+
+        <div class="champs">
+            <div class="input-group">
+                <label for="items">Éléments</label>
+                <input type="text" id="items" placeholder="Exemple : A, B, C, D, E">
+            </div>
+
+            <div class="input-group">
+                <label for="taille">Taille de page</label>
+                <input type="text" id="taille" placeholder="Exemple : 2">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-charger">Charger</button>
+            <button type="button" id="btn-suivante">Page suivante</button>
+            <button type="button" id="btn-tout">Tout afficher</button>
+        </div>
+
+        <p id="erreur"></p>
+        <p id="etat"></p>
+        <p id="page"></p>
+
+        <ul id="toutes"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

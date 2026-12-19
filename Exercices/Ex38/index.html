@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets de la clinique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Tickets de la clinique</h1>
+
+        <div class="input-group">
+            <label for="service">Service</label>
+            <select id="service">
+                <option value="C">Consultation</option>
+                <option value="R">Radiologie</option>
+                <option value="A">Analyses</option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btn-ticket">Prendre un ticket</button>
+            <button type="button" id="btn-appeler">Appeler suivant</button>
+            <button type="button" id="btn-reset">Réinitialiser</button>
+        </div>
+
+        <p id="erreur"></p>
+        <p id="info"></p>
+        <p id="appel"></p>
+
+        <ul id="file"></ul>
+
+        <p id="nb-attente"></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

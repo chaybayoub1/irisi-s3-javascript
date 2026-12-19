@@ -8,7 +8,7 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 ```
 .
 └── Exercices/
-    └── Ex1/ ... Ex35/    index.html + style.css + script.js
+    └── Ex1/ ... Ex39/    index.html + style.css + script.js
 ```
 
 ## Exercices
@@ -50,6 +50,10 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 | Ex33     | Analyseur de texte          | `split`, `filter`, `indexOf` pour les doublons, `reduce` (plus long, plus fréquent), `sort` + `localeCompare`, copie `[...mots].reverse()`                       |
 | Ex34     | Mots-clés uniques           | `Set` (`add`, `has`, `delete`, `clear`, `size`), import en vrac (doublons comptés avec `size`), ordre d'insertion, copie triée `[...tags].sort(...)`             |
 | Ex35     | Comparateur de groupes      | groupes en `Set`, `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isDisjointFrom` (ES2025), relation entre deux ensembles           |
+| Ex36     | Stock de la boutique        | `Map` (`has`, `get`, `set`, `delete`, `clear`, `size`), parcours `for (const [produit, qte] of stock)`, cumul de quantités, `Object.fromEntries`, plus gros stock|
+| Ex37     | Résultats par filière       | `Map.groupBy`, `new Map` des moyennes, parcours `for (const [filiere, liste] of groupes)`, moyenne `toFixed(2)`, meilleur avec `reduce`, `Object.fromEntries`    |
+| Ex38     | Tickets de la clinique      | générateur infini `function*` + `yield`, `next()`, `Map` de générateurs (un par service), `padStart`, file d'attente (`push`, `shift`)                           |
+| Ex39     | Pagination par générateur   | `function*` + `yield` avec `slice`, navigation page par page avec `next()` (`done`), `[...decouper(...)]` pour tout afficher, dernière page plus courte          |
 
 ## Points clés retenus
 
@@ -236,6 +240,18 @@ Méthode : théorie d'abord, puis exercices (HTML/CSS fournis, JavaScript écrit
 - Une clé objet est comparée par **référence** : `notes.get({ nom: "Ayoub" })` ne retrouve pas l'objet stocké avec `notes.set(ayoub, 16)`. Il faut garder l'objet dans une variable.
 - Une `WeakMap` n'accepte que des **objets** comme clés (sinon `TypeError`) et ne les retient pas : quand plus rien ne référence l'objet, la paire disparaît avec lui. Elle n'a que `set`, `get`, `has` et `delete` (ni `size`, ni parcours, ni JSON). Elle sert à associer des données à un objet (élément du DOM, utilisateur, cache) sans provoquer de fuite de mémoire.
 - Choisir : valeurs uniques seules → `Set` ; dictionnaire simple à clés texte ou JSON → objet ; clés de types variés, ordre, `size`, ajouts et suppressions fréquents → `Map` ; données liées à un objet sans fuite mémoire → `WeakMap`.
+
+### Résumé partie 3, chapitre 3 : les itérations
+
+- Rappel des boucles : `for` (nombre de tours connu), `while` (tant qu'une condition est vraie), `do...while` (au moins **un** tour, même si la condition est fausse dès le départ), `for...in` (les **clés** d'un objet), `for...of` (les **valeurs** d'un itérable), `forEach` (méthode d'un tableau, d'un `Set`, d'une `Map`, d'une `NodeList`). Moyen mnémotechnique : `in` = indices ou clés, `of` = valeurs.
+- `for...in` sur un tableau donne les indices sous forme de **chaînes** (`"0"`, `"1"`) : pour un tableau, préférer `for...of`. `break` et `continue` fonctionnent dans `for`, `while` et `for...of`, mais **pas dans `forEach`** (c'est une fonction : `SyntaxError`).
+- Un **itérable** se parcourt avec `for...of`, se déploie avec `...` et se décompose avec `[a, b]`. Sont itérables : chaînes, tableaux, `Set`, `Map`, `arguments`, `NodeList`. Un objet ordinaire `{}` **ne l'est pas** (`TypeError: obj is not iterable`) : passer par `Object.keys`, `Object.values` ou `Object.entries(obj)`, qui renvoient des tableaux.
+- Techniquement, un itérable est un objet qui possède une méthode `[Symbol.iterator]`. On le teste avec `typeof x[Symbol.iterator] === "function"`, en vérifiant d'abord `x != null` (lire une propriété de `null` lève une erreur).
+- Un **itérateur** est un objet avec une méthode `next()` qui renvoie `{ value, done }` ; `done: true` signifie qu'il n'y a plus rien. Un itérable est un objet dont `[Symbol.iterator]()` **renvoie un itérateur**. `for...of` et `...` font en coulisses : demander l'itérateur, appeler `next()` tant que `done` vaut `false`.
+- Un itérateur est **à usage unique** (`[...it]` une deuxième fois donne `[]`), alors qu'un itérable se reparcourt, car chaque parcours obtient un nouvel itérateur. Pour rendre un objet itérable, on définit `[Symbol.iterator]()` : l'état (le compteur `actuel`) doit être déclaré **dans** cette méthode, sinon tous les parcours partagent le même compteur et le deuxième est vide.
+- Un **générateur** (`function*` avec `yield`) est le moyen le plus simple de créer un itérateur. L'appeler n'exécute rien : cela renvoie un générateur, et chaque `next()` exécute le code jusqu'au `yield` suivant. `yield x` met en pause et donne `x` (`done: false`) ; `return x` termine (`done: true`). La valeur du `return` n'apparaît **pas** dans `for...of` ni dans `...` : `[...compter()]` donne `[1, 2]`.
+- Un générateur est à la fois itérateur et itérable, à usage unique. Il produit ses valeurs **à la demande** (évaluation paresseuse), donc il peut être **infini** (`while (true) yield id++`) sans bloquer le programme. On en prend N avec `for...of` et `break`, mais jamais `[...infini]` ni `Array.from(infini)`, qui ne se terminent pas.
+- Un générateur simplifie les objets itérables : `*[Symbol.iterator]() { for (let i = this.debut; i <= this.fin; i++) yield i; }` remplace le `next()` avec closure et `done`, et reste réutilisable (nouveau générateur à chaque parcours). Exemple : `function* plage(a, b) { for (let i = a; i <= b; i++) yield i; }` puis `[...plage(1, 5)]`.
 
 ## Lancer un exercice
 
